@@ -1,331 +1,117 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>EffectFinder - اكتشف المؤثرات البصرية</title>
-    <meta name="description" content="اكتشف المؤثرات البصرية والانتقالات وتعلم كيفية استخدامها.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover video effects">
+  <title>EffectFinder</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header class="header">
-        <div class="container header-content">
+<header class="header">
+  <a class="logo" href="./">Effect<span>Finder</span></a>
 
-            <a href="#home" class="logo">
-                <span class="logo-icon">E</span>
-                <span>Effect<span class="logo-highlight">Finder</span></span>
-            </a>
+  <nav>
+    <a href="#home" data-t="home">الرئيسية</a>
+    <a href="#library" data-t="library">مكتبة المؤثرات</a>
+    <a href="#about" data-t="about">عن الموقع</a>
+  </nav>
 
-            <nav class="navigation">
-                <a href="#home" class="nav-link active" data-i18n="home">الرئيسية</a>
-                <a href="#library" class="nav-link" data-i18n="library">مكتبة المؤثرات</a>
-                <a href="#about" class="nav-link" data-i18n="about">عن الموقع</a>
-            </nav>
+  <button id="languageToggle">EN</button>
+</header>
 
-            <button class="language-button" id="languageToggle" type="button">
-                EN
-            </button>
+<main id="homeView">
 
-        </div>
-    </header>
+  <section class="hero" id="home">
+    <small>THE ULTIMATE VIDEO EFFECTS LIBRARY</small>
 
+    <h1 data-t="hero">
+      اكتشف عالم <span>المؤثرات البصرية.</span>
+    </h1>
 
-    <main>
+    <p data-t="intro">
+      شاهد المؤثرات وتعرف على طريقة استخدامها في فيديوهاتك.
+    </p>
 
-        <section class="hero" id="home">
+    <a class="primary" href="#library" data-t="explore">
+      استكشف المكتبة
+    </a>
+  </section>
 
-            <div class="hero-glow"></div>
+  <section class="library" id="library">
 
-            <div class="container hero-content">
+    <div class="section-title">
+      <h2 data-t="library">مكتبة المؤثرات</h2>
+      <span>
+        <b id="effectsCount">01</b>
+        <span data-t="effects">مؤثرات</span>
+      </span>
+    </div>
 
-                <div class="hero-badge">
-                    <span class="badge-dot"></span>
-                    <span data-i18n="heroBadge">المكتبة الشاملة للمؤثرات البصرية</span>
-                </div>
+    <div class="search">
+      <input
+        id="effectSearch"
+        placeholder="اوصف المؤثر الذي تبحث عنه..."
+        data-ph="search"
+      >
+      <button id="clearSearch" hidden>×</button>
+    </div>
 
-                <h1>
-                    <span data-i18n="heroTitle">اكتشف عالم</span>
-                    <span data-i18n="heroHighlight">المؤثرات البصرية.</span>
-                </h1>
+    <p class="muted" data-t="hint">
+      صف ما تراه في الفيديو، وسنبحث عن أقرب المؤثرات لوصفك.
+    </p>
 
-                <p class="hero-description" data-i18n="heroDescription">
-                    استكشف أشهر المؤثرات والانتقالات المستخدمة في الفيديوهات.
-                    شاهد شكلها وتعرّف على طريقة عملها واكتشف أفكارًا إبداعية جديدة.
-                </p>
+    <h3 data-t="categories">تصنيفات المؤثرات</h3>
+    <div id="categoryList" class="filters"></div>
 
-                <a href="#library" class="hero-button">
-                    <span data-i18n="exploreButton">استكشف المكتبة</span>
-                    <span>←</span>
-                </a>
+    <h3 data-t="uses">تصفح حسب استخدامك</h3>
+    <div id="usageList" class="filters"></div>
 
-                <div class="hero-decoration decoration-one"></div>
-                <div class="hero-decoration decoration-two"></div>
+    <div class="results">
+      <h2 id="resultsTitle"></h2>
+      <span id="resultsNumber"></span>
+    </div>
 
-            </div>
+    <div id="effectsGrid" class="grid"></div>
 
-        </section>
+    <div id="emptyState" class="empty" hidden data-t="empty">
+      المزيد من المؤثرات قادم!
+    </div>
 
+    <div id="noResults" class="empty" hidden>
+      <p id="noResultsText"></p>
+      <button id="resetSearch" data-t="reset">
+        عرض جميع المؤثرات
+      </button>
+    </div>
 
-        <section class="library-section" id="library">
+  </section>
 
-            <div class="container">
+  <section id="about" class="about">
+    <h2>Effect<span>Finder</span></h2>
 
-                <div class="section-heading">
+    <p data-t="aboutText">
+      مكتبة بصرية تساعد صناع المحتوى على اكتشاف مؤثرات الفيديو.
+    </p>
+  </section>
 
-                    <div>
-                        <span class="section-label" data-i18n="exploreLabel">استكشف</span>
+</main>
 
-                        <h2 data-i18n="libraryTitle">مكتبة المؤثرات</h2>
+<main id="detailView" class="detail" hidden>
 
-                        <p data-i18n="libraryDescription">
-                            اكتشف المؤثرات التي تمنح فيديوهاتك حياة وإبداعًا.
-                        </p>
-                    </div>
+  <button id="backButton" data-t="back">
+    ← العودة للمكتبة
+  </button>
 
-                    <div class="library-count">
-                        <span class="count-number" id="effectsCount">00</span>
-                        <span data-i18n="effectsCount">مؤثرات</span>
-                    </div>
+  <div id="detailContent"></div>
 
-                </div>
+</main>
 
+<footer>© 2026 EffectFinder</footer>
 
-                <!-- SEARCH -->
-
-                <div class="discovery-area">
-
-                    <div class="search-box">
-
-                        <div class="search-icon">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="11" cy="11" r="7"></circle>
-                                <path d="m16 16 4 4"></path>
-                            </svg>
-                        </div>
-
-                        <input
-                            type="search"
-                            id="effectSearch"
-                            data-i18n-placeholder="searchPlaceholder"
-                            placeholder="اوصف المؤثر الذي تبحث عنه..."
-                            autocomplete="off"
-                            aria-label="Search effects by description"
-                        >
-
-                        <button
-                            type="button"
-                            class="clear-search"
-                            id="clearSearch"
-                            aria-label="Clear search"
-                            hidden
-                        >
-                            ×
-                        </button>
-
-                    </div>
-
-                    <p class="search-hint" data-i18n="searchHint">
-                        صف ما تراه في الفيديو، وسنبحث عن أقرب المؤثرات لوصفك.
-                    </p>
-
-                </div>
-
-
-                <!-- CATEGORIES -->
-
-                <div class="categories-area">
-
-                    <div class="categories-heading">
-                        <span data-i18n="categoriesTitle">تصنيفات المؤثرات</span>
-                    </div>
-
-                    <div class="category-list" id="categoryList">
-
-                        <!-- Categories are created automatically by JavaScript -->
-
-                    </div>
-
-                </div>
-
-
-                <!-- RESULTS -->
-
-                <div class="results-heading" id="resultsHeading">
-
-                    <span id="resultsTitle" data-i18n="allEffects">
-                        جميع المؤثرات
-                    </span>
-
-                    <span class="results-number" id="resultsNumber">0</span>
-
-                </div>
-
-
-                <div class="effects-grid" id="effectsGrid">
-
-                    <!-- Effect cards are created automatically by JavaScript -->
-
-                </div>
-
-
-                <!-- EMPTY STATE -->
-
-                <div class="empty-state" id="emptyState">
-
-                    <div class="empty-icon">
-                        <div class="empty-icon-inner">✦</div>
-                    </div>
-
-                    <h3 data-i18n="comingSoon">قريبًا</h3>
-
-                    <p data-i18n="comingDescription">
-                        المزيد من المؤثرات قادم!
-                    </p>
-
-                    <span class="empty-subtitle" data-i18n="comingSubtitle">
-                        نحن نجهّز شيئًا إبداعيًا. ترقّب أول مجموعة من المؤثرات.
-                    </span>
-
-                    <div class="loading-indicator">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-
-                </div>
-
-
-                <!-- NO SEARCH RESULTS -->
-
-                <div class="no-results" id="noResults" hidden>
-
-                    <div class="no-results-icon">⌕</div>
-
-                    <h3 data-i18n="noResultsTitle">
-                        لم نعثر على مؤثر مناسب
-                    </h3>
-
-                    <p data-i18n="noResultsDescription">
-                        جرّب وصف المؤثر بطريقة مختلفة أو استخدم كلمات أخرى.
-                    </p>
-
-                    <button
-                        type="button"
-                        id="resetSearch"
-                        class="reset-search-button"
-                        data-i18n="resetSearch"
-                    >
-                        عرض جميع المؤثرات
-                    </button>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- EFFECT DETAILS -->
-
-        <div class="effect-modal" id="effectModal" hidden>
-
-            <div class="modal-backdrop" id="modalBackdrop"></div>
-
-            <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-
-                <button
-                    type="button"
-                    class="modal-close"
-                    id="modalClose"
-                    aria-label="Close"
-                >
-                    ×
-                </button>
-
-                <div class="modal-video-wrapper">
-                    <video
-                        id="modalVideo"
-                        controls
-                        playsinline
-                        preload="metadata"
-                    ></video>
-                </div>
-
-                <div class="modal-information">
-
-                    <span class="modal-category" id="modalCategory"></span>
-
-                    <h2 id="modalTitle"></h2>
-
-                    <p class="modal-description" id="modalDescription"></p>
-
-                    <div class="modal-usage">
-                        <h3 data-i18n="usageTitle">متى وكيف تستخدمه؟</h3>
-                        <p id="modalUsage"></p>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <section class="about-section" id="about">
-
-            <div class="container about-content">
-
-                <span class="section-label" data-i18n="aboutLabel">
-                    عن EFFECTFINDER
-                </span>
-
-                <h2>
-                    <span data-i18n="aboutTitle">افهم المؤثرات.</span>
-                    <span data-i18n="aboutHighlight">اصنع فيديوهات أفضل.</span>
-                </h2>
-
-                <p data-i18n="aboutDescription">
-                    EffectFinder مكتبة بصرية تساعد صُنّاع المحتوى على اكتشاف
-                    مؤثرات الفيديو وفهم كيفية استخدامها في مشاريعهم.
-                </p>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <footer class="footer">
-
-        <div class="container footer-content">
-
-            <a href="#home" class="logo footer-logo">
-                <span class="logo-icon">E</span>
-                <span>Effect<span class="logo-highlight">Finder</span></span>
-            </a>
-
-            <p data-i18n="footerText">اكتشف. استكشف. أبدع.</p>
-
-            <span class="copyright" data-i18n="copyright">
-                © 2026 EffectFinder. جميع الحقوق محفوظة.
-            </span>
-
-        </div>
-
-    </footer>
-
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
