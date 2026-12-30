@@ -104,136 +104,257 @@ const effects = [
 
   {
     id: "fade-in",
-
     category: "transitions",
-
     addedAt: "2026-12-30",
-
-    uses: [
-      "general",
-      "cinematic",
-      "anime",
-      "games",
-      "ads",
-      "social"
-    ],
-
-    similar: [
-      "flash",
-      "fade-out",
-      "cross-dissolve",
-      "film-burn"
-    ],
-
+    uses: ["general", "cinematic", "anime", "games", "ads", "social"],
+    similar: ["flash"],
     name: {
-      ar: "ظهور تدريجي",
+      ar: "Fade In - ظهور تدريجي",
       en: "Fade In"
     },
-
     video: "https://raw.githubusercontent.com/ym4895181-ship-it/effectfinder/main/video5884364542825211002.mp4",
-
     description: {
       ar: "يبدأ المشهد بشاشة سوداء، ثم تظهر الصورة تدريجيًا من الظلام حتى تصبح واضحة بالكامل. يُعرف هذا التأثير باسم Fade In.",
       en: "The scene starts with a black screen, then the image gradually appears from darkness until it becomes fully visible. This effect is known as Fade In."
     },
-
     usage: {
-      ar: "يُستخدم غالبًا في بداية الفيديو أو عند بداية مشهد جديد. يساعد على تقديم الصورة بطريقة ناعمة وسينمائية بدلًا من ظهورها بشكل مفاجئ.",
-      en: "Commonly used at the beginning of a video or a new scene. It introduces the image smoothly and cinematically instead of showing it suddenly."
+      ar: "يُستخدم غالبًا في بداية الفيديو أو عند بداية مشهد جديد، إذ يقدم الصورة بطريقة ناعمة وسينمائية بدلًا من ظهورها بشكل مفاجئ.",
+      en: "Commonly used at the beginning of a video or a new scene, introducing the image smoothly and cinematically instead of showing it suddenly."
     },
-
     searchTerms: [
-      "fade in",
-      "fade-in",
-      "fadein",
-      "ظهور تدريجي",
-      "الصورة تظهر تدريجيا",
-      "الصورة تظهر من الظلام",
-      "ظهور الصورة من شاشة سوداء",
-      "شاشة سوداء ثم تظهر الصورة",
-      "بداية سوداء",
-      "تلاشي للداخل",
-      "تلاشي من الأسود",
-      "انتقال من الأسود",
-      "ظهور بطيء",
-      "ظهور ناعم",
-      "المشهد يبدأ بالظلام",
-      "black screen",
-      "gradual appearance",
-      "gradual reveal",
-      "fade from black",
-      "fade from darkness",
-      "slow reveal",
-      "smooth reveal",
-      "cinematic fade",
-      "darkness to light",
+      "fade in", "fade-in", "fadein", "ظهور تدريجي",
+      "الصورة تظهر تدريجيا", "الصورة تظهر من الظلام",
+      "ظهور الصورة من شاشة سوداء", "شاشة سوداء ثم تظهر الصورة",
+      "بداية سوداء", "تلاشي من الأسود", "انتقال من الأسود",
+      "ظهور بطيء", "ظهور ناعم", "المشهد يبدأ بالظلام",
+      "black screen", "gradual appearance", "gradual reveal",
+      "fade from black", "fade from darkness", "slow reveal",
+      "smooth reveal", "cinematic fade", "darkness to light",
       "black to image"
     ]
   },
 
   {
     id: "flash",
-
     category: "lighting",
-
     addedAt: "2026-12-30",
-
-    uses: [
-      "games",
-      "anime",
-      "ads",
-      "social",
-      "general"
-    ],
-
-    similar: [
-      "fade-in",
-      "fade-out",
-      "film-burn"
-    ],
-
+    uses: ["games", "anime", "ads", "social", "general"],
+    similar: ["fade-in"],
     name: {
-      ar: "الوميض",
+      ar: "Flash - الوميض",
       en: "Flash"
     },
-
-    video: "https://raw.githubusercontent.com/ym4895181-ship-it/effectfinder/main/InShot_20261230_203923378.mp4",
-
+    video: "https://raw.githubusercontent.com/ym4895181-ship-it/effectfinder/main/flash.mp4",
     description: {
       ar: "ظهور مفاجئ وسريع للصورة أو المشهد على هيئة وميض. يُعرف هذا التأثير باسم Flash.",
       en: "A sudden and quick flash appearance of an image or scene. This effect is known as Flash."
     },
-
     usage: {
       ar: "يُستخدم للفت انتباه المشاهد في لحظة مهمة، أو للانتقال بشكل مفاجئ وسريع بين المشاهد، خصوصًا في فيديوهات الألعاب والأنمي والإعلانات.",
       en: "Used to grab the viewer's attention at an important moment, or to transition suddenly and quickly between scenes, especially in gaming, anime, and advertising videos."
     },
-
     searchTerms: [
-      "flash",
-      "الوميض",
-      "وميض",
-      "فلاش",
-      "ظهور مفاجئ",
-      "ظهور سريع",
-      "الصورة تظهر فجأة",
-      "المشهد يظهر فجأة",
-      "ومضة",
-      "ومضة ضوء",
-      "ضوء مفاجئ",
-      "إضاءة مفاجئة",
-      "انتقال مفاجئ",
-      "انتقال سريع",
-      "لفت الانتباه",
-      "sudden appearance",
-      "quick appearance",
-      "sudden flash",
-      "flash of light",
-      "light flash",
-      "bright flash",
-      "sudden transition",
-      "quick transition",
-      "attention"
+      "flash", "الوميض", "وميض", "فلاش", "ظهور مفاجئ",
+      "ظهور سريع", "الصورة تظهر فجأة", "المشهد يظهر فجأة",
+      "ومضة", "ومضة ضوء", "ضوء مفاجئ", "إضاءة مفاجئة",
+      "انتقال مفاجئ", "انتقال سريع", "لفت الانتباه",
+      "sudden appearance", "quick appearance", "sudden flash",
+      "flash of light", "light flash", "bright flash",
+      "sudden transition", "quick transition"
+    ]
+  },
+
+  {
+    id: "glitch",
+    category: "distortion",
+    addedAt: "2026-12-30",
+    uses: ["games", "anime", "ads", "social"],
+    similar: ["rgb", "noise"],
+    name: {
+      ar: "Glitch - التشويش الرقمي",
+      en: "Glitch"
+    },
+    video: "https://raw.githubusercontent.com/ym4895181-ship-it/effectfinder/main/glitch.mp4",
+    description: {
+      ar: "تتقطع الصورة وتضطرب للحظة، وتظهر فيها خطوط وانفصال في الألوان كأن خللًا رقميًا أصاب الفيديو. يُعرف هذا التأثير باسم Glitch.",
+      en: "The image breaks up and distorts for a moment, with lines and color separation appearing as if the video suffered a digital error. This effect is known as Glitch."
+    },
+    usage: {
+      ar: "يُستخدم في الانتقالات السريعة والمشاهد التقنية وفيديوهات الألعاب والأنمي، لإضافة إحساس بالخلل أو التوتر أو الطاقة.",
+      en: "Used in fast transitions, tech scenes, gaming, and anime videos to add a sense of error, tension, or energy."
+    },
+    searchTerms: [
+      "glitch", "جليتش", "التشويش الرقمي", "تشويش رقمي",
+      "الصورة تقطع", "تقطيع الصورة", "خلل في الفيديو",
+      "اضطراب الصورة", "خطوط في الصورة", "انفصال الألوان",
+      "تلفزيون خربان", "شاشة خربانة", "digital error",
+      "image distortion", "screen distortion", "broken screen",
+      "tv glitch", "color split", "distortion"
+    ]
+  },
+
+  {
+    id: "shake",
+    category: "distortion",
+    addedAt: "2026-12-30",
+    uses: ["games", "anime", "ads", "social"],
+    similar: ["glitch"],
+    name: {
+      ar: "Shake - الاهتزاز",
+      en: "Shake"
+    },
+    video: "https://raw.githubusercontent.com/ym4895181-ship-it/effectfinder/main/shake.mp4",
+    description: {
+      ar: "تهتز الصورة بسرعة في اتجاهات مختلفة، فيبدو المشهد وكأن الكاميرا ترتجف. يُعرف هذا التأثير باسم Shake.",
+      en: "The image shakes rapidly in different directions, making the scene look as if the camera is trembling. This effect is known as Shake."
+    },
+    usage: {
+      ar: "يُستخدم لإبراز الضربات والانفجارات واللحظات القوية، خصوصًا في فيديوهات الألعاب والأنمي والمونتاج السريع.",
+      en: "Used to emphasize hits, explosions, and powerful moments, especially in gaming, anime, and fast-paced edits."
+    },
+    searchTerms: [
+      "shake", "شيك", "الاهتزاز", "اهتزاز", "اهتزاز الشاشة",
+      "الشاشة تهتز", "الصورة تهتز", "رجفة", "هزة",
+      "اهتزاز الكاميرا", "camera shake", "screen shake",
+      "shaking", "vibration", "trembling", "jitter"
+    ]
+  },
+
+  {
+    id: "blur",
+    category: "visual",
+    addedAt: "2026-12-30",
+    uses: ["cinematic", "ads", "social", "general"],
+    similar: ["moment", "soul"],
+    name: {
+      ar: "Blur - الضبابية",
+      en: "Blur"
+    },
+    video: "https://raw.githubusercontent.com/ym4895181-ship-it/effectfinder/main/blur.mp4",
+    description: {
+      ar: "تصبح الصورة ضبابية وغير واضحة التفاصيل، فتبدو وكأنها خارج نطاق التركيز. يُعرف هذا التأثير باسم Blur.",
+      en: "The image becomes blurry and loses its details, looking as if it is out of focus. This effect is known as Blur."
+    },
+    usage: {
+      ar: "يُستخدم لإخفاء الخلفية، أو الانتقال بين المشاهد، أو توجيه انتباه المشاهد إلى عنصر واضح داخل الصورة.",
+      en: "Used to hide the background, transition between scenes, or direct the viewer's attention to a sharp element in the image."
+    },
+    searchTerms: [
+      "blur", "بلور", "الضبابية", "ضبابية", "صورة ضبابية",
+      "الصورة غير واضحة", "عدم وضوح", "خارج التركيز",
+      "تمويه", "غباش", "blurry", "out of focus",
+      "defocus", "soft focus", "unfocused"
+    ]
+  },
+
+  {
+    id: "noise",
+    category: "distortion",
+    addedAt: "2026-12-30",
+    uses: ["cinematic", "games", "anime", "social"],
+    similar: ["glitch", "rgb"],
+    name: {
+      ar: "Noise - حبيبات التشويش",
+      en: "Noise"
+    },
+    video: "https://raw.githubusercontent.com/ym4895181-ship-it/effectfinder/main/noise.mp4",
+    description: {
+      ar: "تظهر على الصورة حبيبات وخطوط تشويش تشبه تشويش شاشات التلفاز القديمة. يُعرف هذا التأثير باسم Noise.",
+      en: "Grain and interference lines appear over the image, resembling the static of old television screens. This effect is known as Noise."
+    },
+    usage: {
+      ar: "يُستخدم لإضافة طابع قديم أو سينمائي إلى الفيديو، أو لمحاكاة تسجيلات الكاميرات والشاشات القديمة.",
+      en: "Used to add a vintage or cinematic feel to a video, or to imitate old camera and television recordings."
+    },
+    searchTerms: [
+      "noise", "نويز", "حبيبات التشويش", "تشويش",
+      "حبيبات", "تشويش تلفزيون", "شاشة قديمة",
+      "نقط على الصورة", "خطوط تشويش", "grain",
+      "film grain", "tv static", "static", "old tv",
+      "interference"
+    ]
+  },
+
+  {
+    id: "rgb",
+    category: "distortion",
+    addedAt: "2026-12-30",
+    uses: ["games", "anime", "ads", "social"],
+    similar: ["glitch", "noise"],
+    name: {
+      ar: "RGB - انفصال الألوان",
+      en: "RGB"
+    },
+    video: "https://raw.githubusercontent.com/ym4895181-ship-it/effectfinder/main/rgb.mp4",
+    description: {
+      ar: "تنفصل ألوان الصورة عن بعضها، فيظهر حول العناصر ظلال حمراء وزرقاء وخضراء. يُعرف هذا التأثير باسم RGB.",
+      en: "The colors of the image separate from each other, creating red, blue, and green shadows around the elements. This effect is known as RGB."
+    },
+    usage: {
+      ar: "يُستخدم في فيديوهات الألعاب والأنمي والمونتاج السريع لإضافة طابع رقمي وطاقة بصرية إلى المشهد.",
+      en: "Used in gaming, anime, and fast-paced edits to add a digital look and visual energy to the scene."
+    },
+    searchTerms: [
+      "rgb", "انفصال الألوان", "ألوان منفصلة",
+      "ظل أحمر وأزرق", "أحمر وأزرق", "تشويش ألوان",
+      "ألوان الصورة منفصلة", "color separation",
+      "rgb split", "chromatic aberration",
+      "red blue shadow", "color split"
+    ]
+  },
+
+  {
+    id: "soul",
+    category: "visual",
+    addedAt: "2026-12-30",
+    uses: ["anime", "games", "social", "cinematic"],
+    similar: ["fade-in", "blur"],
+    name: {
+      ar: "Soul - خروج الروح",
+      en: "Soul"
+    },
+    video: "https://raw.githubusercontent.com/ym4895181-ship-it/effectfinder/main/soul.mp4",
+    description: {
+      ar: "تخرج نسخة شفافة من الصورة أو الشخصية وتبتعد عنها ثم تتلاشى، وكأن الروح تغادر الجسد. يُعرف هذا التأثير باسم Soul.",
+      en: "A transparent copy of the image or character leaves it, moves away, and fades, as if a soul is leaving the body. This effect is known as Soul."
+    },
+    usage: {
+      ar: "يُستخدم في المشاهد الدرامية والخيالية وفيديوهات الأنمي، للتعبير عن الصدمة أو الحزن أو خروج الروح.",
+      en: "Used in dramatic and fantasy scenes and anime videos to express shock, sadness, or a soul leaving the body."
+    },
+    searchTerms: [
+      "soul", "سول", "خروج الروح", "الروح تخرج",
+      "نسخة شفافة", "شبح يخرج", "روح الشخصية",
+      "صورة شفافة تبتعد", "ghost copy",
+      "transparent copy", "soul leaving body",
+      "spirit", "ghost"
+    ]
+  },
+
+  {
+    id: "moment",
+    category: "visual",
+    addedAt: "2026-12-30",
+    uses: ["social", "ads", "general", "cinematic"],
+    similar: ["blur"],
+    name: {
+      ar: "Moment - إطار اللحظة",
+      en: "Moment"
+    },
+    video: "https://raw.githubusercontent.com/ym4895181-ship-it/effectfinder/main/moment.mp4",
+    description: {
+      ar: "تظهر الصورة داخل إطار أبيض يشبه الصور المطبوعة، بينما تكون الخلفية خلفها ضبابية. يُعرف هذا التأثير باسم Moment.",
+      en: "The image appears inside a white frame resembling a printed photo, while the background behind it is blurred. This effect is known as Moment."
+    },
+    usage: {
+      ar: "يُستخدم لإبراز لحظة أو ذكرى معينة داخل الفيديو، خصوصًا في فيديوهات السوشيال ميديا والذكريات.",
+      en: "Used to highlight a specific moment or memory in a video, especially in social media and memory videos."
+    },
+    searchTerms: [
+      "moment", "مومنت", "إطار اللحظة", "إطار صورة",
+      "صورة داخل إطار", "إطار أبيض", "صورة مطبوعة",
+      "ذكرى", "لحظة", "photo frame", "white frame",
+      "polaroid", "printed photo", "memory"
     ]
   }
 
@@ -281,14 +402,22 @@ const synonyms = {
   "تلاشي": ["اختفاء", "ظهور", "تدريجي"],
   "وميض": ["فلاش", "ومضة", "يومض", "مفاجئ"],
   "مفاجئ": ["فجأة", "سريع", "وميض"],
+  "ضبابية": ["ضبابي", "غير واضحة", "تمويه", "غباش"],
+  "ألوان": ["لون", "أحمر", "أزرق", "أخضر"],
+  "روح": ["شبح", "شفافة", "نسخة"],
+  "إطار": ["صورة مطبوعة", "ذكرى", "لحظة"],
 
   "fade": ["fadein", "fadeout", "transition", "gradual"],
   "glow": ["light", "lighting", "brightness", "shine"],
   "light": ["glow", "lighting", "brightness", "flash"],
   "flash": ["light", "sudden", "quick", "bright"],
   "blur": ["soft", "focus", "defocus"],
-  "glitch": ["distortion", "error", "digital", "noise"],
+  "glitch": ["distortion", "error", "digital", "noise", "rgb"],
   "shake": ["vibration", "movement", "jitter"],
+  "noise": ["grain", "static", "glitch"],
+  "rgb": ["glitch", "color", "separation"],
+  "soul": ["ghost", "spirit", "transparent"],
+  "moment": ["frame", "photo", "memory", "polaroid"],
   "transition": ["fade", "reveal", "change", "scene"],
   "reveal": ["appear", "show", "fadein"],
   "appear": ["reveal", "fadein", "show"],
