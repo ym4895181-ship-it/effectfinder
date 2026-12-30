@@ -46,7 +46,10 @@ const dict = {
     added: "إضافة للمفضلة",
     removed: "إزالة من المفضلة",
     notFound: "المؤثر غير موجود.",
-    copyError: "لم يتم النسخ، حاول مرة أخرى."
+    copyError: "لم يتم النسخ، حاول مرة أخرى.",
+    requestTitle: "مش لاقي المؤثر اللي بتدور عليه؟",
+    requestText: "اوصفه لنا، وهنحاول نضيفه للمكتبة قريب.",
+    requestButton: "اطلب مؤثر"
   },
 
   en: {
@@ -92,7 +95,10 @@ const dict = {
     added: "Add to favorites",
     removed: "Remove from favorites",
     notFound: "Effect not found.",
-    copyError: "Copy failed. Please try again."
+    copyError: "Copy failed. Please try again.",
+    requestTitle: "Can't find the effect you're looking for?",
+    requestText: "Describe it to us, and we'll try to add it to the library soon.",
+    requestButton: "Request an Effect"
   }
 };
 
@@ -471,7 +477,6 @@ let use = "all";
 let query = "";
 let current = null;
 let observer = null;
-let visibleVideos = new Set();
 
 const t = key => dict[lang][key] || key;
 
@@ -734,11 +739,11 @@ function createCard(effect) {
           muted
           loop
           playsinline
-          preload="none"
-          src="${escapeHTML(effect.video)}"
+          preload="metadata"
+          src="${escapeHTML(effect.video)}#t=0.5"
         ></video>
 
-        <span class="preview-label">
+        <span class="preview-label cat-${escapeHTML(effect.category)}">
           ${escapeHTML(t(effect.category))}
         </span>
 
@@ -782,7 +787,7 @@ function createCard(effect) {
       video.pause();
 
       try {
-        video.currentTime = 0;
+        video.currentTime = 0.5;
       } catch {}
     });
 
@@ -794,50 +799,11 @@ function createCard(effect) {
 
 /* =========================================
    MOBILE VIDEO OBSERVER
-   Only one video plays at a time
 ========================================= */
-
-function playClosestVideo() {
-
-  const videos = [...visibleVideos].filter(
-    video => video.isConnected
-  );
-
-  if (!videos.length) return;
-
-  const screenCenter = window.innerHeight / 2;
-
-  videos.sort((a, b) => {
-
-    const rectA = a.getBoundingClientRect();
-    const rectB = b.getBoundingClientRect();
-
-    const centerA = rectA.top + rectA.height / 2;
-    const centerB = rectB.top + rectB.height / 2;
-
-    return (
-      Math.abs(centerA - screenCenter) -
-      Math.abs(centerB - screenCenter)
-    );
-
-  });
-
-  videos.forEach((video, index) => {
-
-    if (index === 0) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-
-  });
-
-}
 
 function observeVideos() {
 
   observer?.disconnect();
-  visibleVideos.clear();
 
   if (!matchMedia("(hover:none)").matches) return;
 
@@ -850,18 +816,15 @@ function observeVideos() {
       const video = entry.target;
 
       if (entry.isIntersecting) {
-        visibleVideos.add(video);
+        video.play().catch(() => {});
       } else {
-        visibleVideos.delete(video);
         video.pause();
       }
 
     });
 
-    playClosestVideo();
-
   }, {
-    threshold: [0, 0.25, 0.5, 0.75, 1]
+    threshold: 0.55
   });
 
   document
@@ -935,7 +898,16 @@ function render() {
       score: calculateScore(effect)
     }))
     .filter(item => item.score > 0)
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => {
+
+      if (query.trim() && b.score !== a.score) {
+        return b.score - a.score;
+      }
+
+      return String(b.effect.addedAt || "")
+        .localeCompare(String(a.effect.addedAt || ""));
+
+    })
     .map(item => item.effect);
 
   $("effectsCount").textContent =
@@ -1002,7 +974,7 @@ $("resetSearch").onclick = () => {
 };
 
 /* =========================================
-   COPY BUTTONS
+   COPY AND SHARE BUTTONS
 ========================================= */
 
 function notify(button, text) {
@@ -1056,6 +1028,34 @@ async function copyText(text, button, successKey) {
   }
 
   notify(button, t(successKey));
+
+}
+
+async function shareEffect(effect, button) {
+
+  const url = effectURL(effect.id);
+
+  if (navigator.share) {
+
+    try {
+
+      await navigator.share({
+        title: effect.name[lang] + " | EffectFinder",
+        text: effect.description[lang],
+        url
+      });
+
+      return;
+
+    } catch (error) {
+
+      if (error?.name === "AbortError") return;
+
+    }
+
+  }
+
+  copyText(url, button, "copiedLink");
 
 }
 
@@ -1137,7 +1137,7 @@ function route(scroll = true) {
 
     <div class="detail-info">
 
-      <span class="tag">
+      <span class="tag cat-${escapeHTML(effect.category)}">
         ${escapeHTML(t(effect.category))}
       </span>
 
@@ -1177,7 +1177,7 @@ function route(scroll = true) {
     }),
 
     actionButton("share", button => {
-      copyText(effectURL(effect.id), button, "copiedLink");
+      shareEffect(effect, button);
     })
   );
 
