@@ -1,3 +1,4 @@
+
 /* =========================================
    EFFECTFINDER
    Language + Categories + Description Search
@@ -68,7 +69,6 @@ const translations = {
         languageLabel: "التبديل إلى الإنجليزية"
     },
 
-
     en: {
         home: "Home",
         library: "Effects Library",
@@ -132,24 +132,9 @@ const translations = {
 
 /* =========================================
    EFFECT DATA
-
-   Add future effects inside this array.
-
-   Each effect needs:
-   id
-   category
-   name
-   video
-   description
-   usage
-   searchTerms
-
 ========================================= */
 
 const effects = [
-
-    /*
-    Example structure for a future effect:
 
     {
         id: "fade-in",
@@ -161,31 +146,51 @@ const effects = [
             en: "Fade In"
         },
 
-        video: "videos/fade-in.mp4",
+        video: "https://raw.githubusercontent.com/ym4895181-ship-it/effectfinder/main/video5884364542825211002.mp4",
 
         description: {
-            ar: "تبدأ الشاشة سوداء ثم تظهر الصورة تدريجيًا حتى تصبح واضحة بالكامل.",
-            en: "The screen starts black and the image gradually appears until fully visible."
+            ar: "يبدأ المشهد بشاشة سوداء، ثم تظهر الصورة تدريجيًا من الظلام حتى تصبح واضحة بالكامل. يُعرف هذا التأثير باسم Fade In.",
+            en: "The scene starts with a black screen, then the image gradually appears from darkness until it becomes fully visible. This effect is known as Fade In."
         },
 
         usage: {
-            ar: "يستخدم في بداية الفيديو أو المشهد لإظهار الصورة بشكل تدريجي.",
-            en: "Used at the beginning of a video or scene to reveal the image gradually."
+            ar: "يُستخدم غالبًا في بداية الفيديو أو عند بداية مشهد جديد. يساعد على تقديم الصورة بطريقة ناعمة وسينمائية بدلًا من ظهورها بشكل مفاجئ.",
+            en: "Commonly used at the beginning of a video or a new scene. It introduces the image smoothly and cinematically instead of showing it suddenly."
         },
 
         searchTerms: [
-            "شاشة سوداء",
-            "الصورة تظهر تدريجيا",
-            "ظهور بطيء",
-            "تلاشي للداخل",
             "fade in",
-            "gradual appearance",
+            "fade-in",
+            "fadein",
+            "ظهور تدريجي",
+            "الصورة تظهر تدريجيا",
+            "الصورة تظهر من الظلام",
+            "ظهور الصورة من شاشة سوداء",
+            "شاشة سوداء ثم تظهر الصورة",
+            "بداية سوداء",
+            "تلاشي للداخل",
+            "تلاشي من الأسود",
+            "انتقال من الأسود",
+            "ظهور بطيء",
+            "ظهور ناعم",
+            "ظهور تدريجي للصورة",
+            "المشهد يبدأ بالظلام",
+            "الصورة تنور تدريجيا",
+            "فتح الصورة تدريجيا",
+            "الصورة تظهر واحدة واحدة",
             "black screen",
-            "slow reveal"
+            "gradual appearance",
+            "gradual reveal",
+            "fade from black",
+            "fade from darkness",
+            "slow reveal",
+            "smooth reveal",
+            "cinematic fade",
+            "image gradually appears",
+            "darkness to light",
+            "black to image"
         ]
     }
-
-    */
 
 ];
 
@@ -206,10 +211,6 @@ const categories = [
 
 /* =========================================
    SEARCH SYNONYMS
-
-   Related words help the search understand
-   different ways of describing an effect.
-
 ========================================= */
 
 const searchSynonyms = {
@@ -398,19 +399,11 @@ function normalizeText(text) {
 
     return String(text || "")
         .toLowerCase()
-
-        // Arabic normalization
         .replace(/[أإآ]/g, "ا")
         .replace(/ى/g, "ي")
         .replace(/ة/g, "ه")
-
-        // Remove Arabic diacritics
         .replace(/[\u064B-\u065F\u0670]/g, "")
-
-        // Remove punctuation
         .replace(/[^\p{L}\p{N}\s]/gu, " ")
-
-        // Remove extra spaces
         .replace(/\s+/g, " ")
         .trim();
 
@@ -658,8 +651,6 @@ function getFilteredEffects() {
     let filtered = [...effects];
 
 
-    // Category filtering
-
     if (activeCategory !== "all") {
 
         filtered = filtered.filter(effect => {
@@ -668,8 +659,6 @@ function getFilteredEffects() {
 
     }
 
-
-    // Description search
 
     if (currentSearch.trim()) {
 
@@ -1155,7 +1144,3 @@ renderCategories();
 
 renderEffects();
 
-
-console.log("EffectFinder is ready!");
-console.log("Categories:", categories.length);
-console.log("Effects:", effects.length);
