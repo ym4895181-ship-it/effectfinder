@@ -141,6 +141,13 @@ nav a:hover {
   border-radius: 12px;
   margin-top: 20px;
   font-weight: 700;
+  box-shadow: 0 10px 30px #9875ff40;
+  transition: .2s;
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px #9875ff55;
 }
 
 /* Library */
@@ -177,10 +184,12 @@ nav a:hover {
   border: 1px solid var(--border);
   border-radius: 14px;
   margin-top: 24px;
+  transition: .2s;
 }
 
 .search:focus-within {
   border-color: var(--purple);
+  box-shadow: 0 0 0 4px #9875ff22;
 }
 
 .search input {
@@ -213,6 +222,7 @@ nav a:hover {
 .filters button {
   font-size: 13px;
   color: var(--muted);
+  border-radius: 999px;
   transition: .2s;
 }
 
@@ -246,12 +256,14 @@ nav a:hover {
   border: 1px solid var(--border);
   border-radius: 18px;
   overflow: hidden;
+  box-shadow: 0 8px 24px #00000033;
   transition: .2s;
 }
 
 .effect-card:hover {
   transform: translateY(-4px);
   border-color: var(--purple);
+  box-shadow: 0 14px 34px #9875ff33;
 }
 
 .effect-preview {
@@ -357,6 +369,7 @@ nav a:hover {
   border-radius: 18px;
   background: black;
   aspect-ratio: 16 / 9;
+  box-shadow: 0 12px 34px #00000044;
 }
 
 .detail-info {
@@ -429,8 +442,12 @@ footer {
   }
 
   nav {
-    gap: 10px;
-    font-size: 11px;
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  nav a:last-child {
+    display: none;
   }
 
   .logo {
@@ -442,7 +459,8 @@ footer {
   }
 
   .hero {
-    min-height: 430px;
+    min-height: 340px;
+    padding: 35px 18px;
   }
 
   .detail-layout {
@@ -460,7 +478,52 @@ footer {
   }
 
   .hero h1 {
-    font-size: 38px;
+    font-size: 36px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .effect-card {
+    border-radius: 14px;
+  }
+
+  .effect-card-info {
+    padding: 12px;
+  }
+
+  .effect-card-info h3 {
+    font-size: 15px;
+    margin: 5px 0 10px;
+  }
+
+  .effect-card-category,
+  .effect-card-open {
+    font-size: 11px;
+  }
+
+  .preview-label,
+  .new-badge {
+    top: 7px;
+    padding: 3px 7px;
+    font-size: 10px;
+  }
+
+  .preview-label {
+    inset-inline-start: 7px;
+  }
+
+  .new-badge {
+    inset-inline-end: 7px;
+  }
+
+  .card-favorite {
+    bottom: 8px;
+    inset-inline-end: 8px;
+    padding: 4px 8px;
+    font-size: 15px;
   }
 
 }
