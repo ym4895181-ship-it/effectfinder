@@ -96,7 +96,6 @@ const dict = {
   }
 };
 
-
 /* =========================================
    EFFECT DATA
 ========================================= */
@@ -120,6 +119,7 @@ const effects = [
     ],
 
     similar: [
+      "flash",
       "fade-out",
       "cross-dissolve",
       "film-burn"
@@ -169,10 +169,75 @@ const effects = [
       "darkness to light",
       "black to image"
     ]
+  },
+
+  {
+    id: "flash",
+
+    category: "lighting",
+
+    addedAt: "2026-12-30",
+
+    uses: [
+      "games",
+      "anime",
+      "ads",
+      "social",
+      "general"
+    ],
+
+    similar: [
+      "fade-in",
+      "fade-out",
+      "film-burn"
+    ],
+
+    name: {
+      ar: "الوميض",
+      en: "Flash"
+    },
+
+    video: "https://raw.githubusercontent.com/ym4895181-ship-it/effectfinder/main/InShot_20261230_203923378.mp4",
+
+    description: {
+      ar: "ظهور مفاجئ وسريع للصورة أو المشهد على هيئة وميض. يُعرف هذا التأثير باسم Flash.",
+      en: "A sudden and quick flash appearance of an image or scene. This effect is known as Flash."
+    },
+
+    usage: {
+      ar: "يُستخدم للفت انتباه المشاهد في لحظة مهمة، أو للانتقال بشكل مفاجئ وسريع بين المشاهد، خصوصًا في فيديوهات الألعاب والأنمي والإعلانات.",
+      en: "Used to grab the viewer's attention at an important moment, or to transition suddenly and quickly between scenes, especially in gaming, anime, and advertising videos."
+    },
+
+    searchTerms: [
+      "flash",
+      "الوميض",
+      "وميض",
+      "فلاش",
+      "ظهور مفاجئ",
+      "ظهور سريع",
+      "الصورة تظهر فجأة",
+      "المشهد يظهر فجأة",
+      "ومضة",
+      "ومضة ضوء",
+      "ضوء مفاجئ",
+      "إضاءة مفاجئة",
+      "انتقال مفاجئ",
+      "انتقال سريع",
+      "لفت الانتباه",
+      "sudden appearance",
+      "quick appearance",
+      "sudden flash",
+      "flash of light",
+      "light flash",
+      "bright flash",
+      "sudden transition",
+      "quick transition",
+      "attention"
+    ]
   }
 
 ];
-
 
 /* =========================================
    CATEGORIES AND USAGES
@@ -196,7 +261,6 @@ const uses = [
   "general"
 ];
 
-
 /* =========================================
    SEARCH SYNONYMS
 ========================================= */
@@ -215,10 +279,13 @@ const synonyms = {
   "انتقال": ["تحول", "تغيير", "مشهد جديد"],
   "صورة": ["فيديو", "مشهد", "لقطة"],
   "تلاشي": ["اختفاء", "ظهور", "تدريجي"],
+  "وميض": ["فلاش", "ومضة", "يومض", "مفاجئ"],
+  "مفاجئ": ["فجأة", "سريع", "وميض"],
 
   "fade": ["fadein", "fadeout", "transition", "gradual"],
   "glow": ["light", "lighting", "brightness", "shine"],
   "light": ["glow", "lighting", "brightness", "flash"],
+  "flash": ["light", "sudden", "quick", "bright"],
   "blur": ["soft", "focus", "defocus"],
   "glitch": ["distortion", "error", "digital", "noise"],
   "shake": ["vibration", "movement", "jitter"],
@@ -231,7 +298,6 @@ const synonyms = {
   "slow": ["gradual", "smooth", "soft"]
 
 };
-
 
 /* =========================================
    HELPERS AND STATE
@@ -278,7 +344,6 @@ let current = null;
 let observer = null;
 
 const t = key => dict[lang][key] || key;
-
 
 /* =========================================
    LANGUAGE
@@ -327,7 +392,6 @@ function setLanguage(value) {
 $("languageToggle").onclick = () => {
   setLanguage(lang === "ar" ? "en" : "ar");
 };
-
 
 /* =========================================
    SMART SEARCH
@@ -398,7 +462,6 @@ function calculateScore(effect) {
 
 }
 
-
 /* =========================================
    NEW BADGE
 ========================================= */
@@ -415,7 +478,6 @@ function isNew(effect) {
 
 }
 
-
 /* =========================================
    EFFECT URL
 ========================================= */
@@ -431,7 +493,6 @@ function effectURL(id) {
   return url.href;
 
 }
-
 
 /* =========================================
    FILTER BUTTONS
@@ -464,7 +525,6 @@ function filterButtons(id, items, active, onSelect, counts) {
   });
 
 }
-
 
 /* =========================================
    FAVORITES
@@ -523,7 +583,6 @@ function favoriteButton(effect, className = "") {
   return button;
 
 }
-
 
 /* =========================================
    CREATE EFFECT CARD
@@ -603,7 +662,6 @@ function createCard(effect) {
 
 }
 
-
 /* =========================================
    MOBILE VIDEO OBSERVER
 ========================================= */
@@ -647,7 +705,6 @@ function observeVideos() {
     .forEach(video => observer.observe(video));
 
 }
-
 
 /* =========================================
    RENDER EFFECTS
@@ -755,7 +812,6 @@ function render() {
 
 }
 
-
 /* =========================================
    SEARCH EVENTS
 ========================================= */
@@ -780,7 +836,6 @@ $("resetSearch").onclick = () => {
   render();
   $("effectSearch").focus();
 };
-
 
 /* =========================================
    COPY BUTTONS
@@ -853,7 +908,6 @@ function actionButton(label, callback) {
   return button;
 
 }
-
 
 /* =========================================
    INDEPENDENT EFFECT PAGE
@@ -967,7 +1021,6 @@ function route(scroll = true) {
 
   video.play().catch(() => {});
 
-
   /* Similar Effects */
 
   const section = document.createElement("section");
@@ -1021,7 +1074,6 @@ function route(scroll = true) {
 
 }
 
-
 /* =========================================
    NAVIGATION
 ========================================= */
@@ -1041,7 +1093,6 @@ $("backButton").onclick = () => {
 window.addEventListener("popstate", () => {
   route();
 });
-
 
 /* =========================================
    INITIALIZE
