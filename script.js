@@ -1,132 +1,99 @@
-
 /* =========================================
-   EFFECTFINDER
-   Language + Categories + Description Search
+   EFFECTFINDER - TRANSLATIONS
 ========================================= */
 
+const dict = {
+  ar: {
+    home: "الرئيسية",
+    library: "مكتبة المؤثرات",
+    about: "عن الموقع",
+    hero: "اكتشف عالم <span>المؤثرات البصرية.</span>",
+    intro: "شاهد المؤثرات وتعرف على طريقة استخدامها في فيديوهاتك.",
+    explore: "استكشف المكتبة",
+    effects: "مؤثرات",
+    search: "اوصف المؤثر الذي تبحث عنه...",
+    hint: "صف ما تراه في الفيديو، وسنبحث عن أقرب المؤثرات لوصفك.",
+    categories: "تصنيفات المؤثرات",
+    uses: "تصفح حسب استخدامك",
+    empty: "المزيد من المؤثرات قادم!",
+    reset: "عرض جميع المؤثرات",
+    aboutText: "مكتبة بصرية تساعد صناع المحتوى على اكتشاف مؤثرات الفيديو.",
+    back: "← العودة للمكتبة",
+    all: "الكل",
+    visual: "المؤثرات البصرية",
+    lighting: "الإضاءة",
+    transitions: "الانتقالات",
+    text: "النصوص والحركة",
+    distortion: "التشويش والاهتزاز",
+    games: "الألعاب",
+    cinematic: "سينمائي",
+    anime: "أنمي",
+    ads: "إعلانات",
+    social: "السوشيال ميديا",
+    general: "عام",
+    favorites: "المفضلة",
+    results: "نتائج البحث",
+    details: "عرض التفاصيل",
+    usage: "متى وكيف تستخدمه؟",
+    similar: "مؤثرات مشابهة",
+    noSimilar: "لا توجد مؤثرات مشابهة متاحة حاليًا.",
+    noResults: "لم نعثر على مؤثر مناسب.",
+    noFavorites: "لم تضف أي مؤثرات إلى المفضلة بعد.",
+    copy: "نسخ الاسم الإنجليزي",
+    copied: "تم النسخ!",
+    share: "مشاركة الرابط",
+    copiedLink: "تم نسخ الرابط!",
+    added: "إضافة للمفضلة",
+    removed: "إزالة من المفضلة",
+    notFound: "المؤثر غير موجود.",
+    copyError: "لم يتم النسخ، حاول مرة أخرى."
+  },
 
-/* =========================================
-   TRANSLATIONS
-========================================= */
-
-const translations = {
-
-    ar: {
-        home: "الرئيسية",
-        library: "مكتبة المؤثرات",
-        about: "عن الموقع",
-
-        heroBadge: "المكتبة الشاملة للمؤثرات البصرية",
-        heroTitle: "اكتشف عالم",
-        heroHighlight: "المؤثرات البصرية.",
-        heroDescription: "استكشف أشهر المؤثرات والانتقالات المستخدمة في الفيديوهات. شاهد شكلها وتعرّف على طريقة عملها واكتشف أفكارًا إبداعية جديدة.",
-        exploreButton: "استكشف المكتبة",
-        exploreLabel: "استكشف",
-
-        libraryTitle: "مكتبة المؤثرات",
-        libraryDescription: "اكتشف المؤثرات التي تمنح فيديوهاتك حياة وإبداعًا.",
-        effectsCount: "مؤثرات",
-
-        searchPlaceholder: "اوصف المؤثر الذي تبحث عنه...",
-        searchHint: "صف ما تراه في الفيديو، وسنبحث عن أقرب المؤثرات لوصفك.",
-
-        categoriesTitle: "تصنيفات المؤثرات",
-
-        all: "الكل",
-        visual: "المؤثرات البصرية",
-        lighting: "الإضاءة",
-        transitions: "الانتقالات",
-        text: "النصوص والحركة",
-        distortion: "التشويش والاهتزاز",
-
-        allEffects: "جميع المؤثرات",
-        searchResults: "نتائج البحث",
-        comingSoon: "قريبًا",
-        comingDescription: "المزيد من المؤثرات قادم!",
-        comingSubtitle: "نحن نجهّز شيئًا إبداعيًا. ترقّب أول مجموعة من المؤثرات.",
-
-        noResultsTitle: "لم نعثر على مؤثر مناسب",
-        noResultsDescription: "جرّب وصف المؤثر بطريقة مختلفة أو استخدم كلمات أخرى.",
-        resetSearch: "عرض جميع المؤثرات",
-
-        openEffect: "عرض التفاصيل",
-        usageTitle: "متى وكيف تستخدمه؟",
-
-        aboutLabel: "عن EFFECTFINDER",
-        aboutTitle: "افهم المؤثرات.",
-        aboutHighlight: "اصنع فيديوهات أفضل.",
-        aboutDescription: "EffectFinder مكتبة بصرية تساعد صُنّاع المحتوى على اكتشاف مؤثرات الفيديو وفهم كيفية استخدامها في مشاريعهم.",
-
-        footerText: "اكتشف. استكشف. أبدع.",
-        copyright: "© 2026 EffectFinder. جميع الحقوق محفوظة.",
-
-        categoryVisual: "المؤثرات البصرية",
-        categoryLighting: "الإضاءة",
-        categoryTransitions: "الانتقالات",
-        categoryText: "النصوص والحركة",
-        categoryDistortion: "التشويش والاهتزاز",
-
-        languageLabel: "التبديل إلى الإنجليزية"
-    },
-
-    en: {
-        home: "Home",
-        library: "Effects Library",
-        about: "About",
-
-        heroBadge: "THE ULTIMATE VIDEO EFFECTS LIBRARY",
-        heroTitle: "Discover the Art of",
-        heroHighlight: "Visual Effects.",
-        heroDescription: "Explore popular video effects and transitions. Watch how they look, understand how they work, and discover new creative possibilities.",
-        exploreButton: "Explore Library",
-        exploreLabel: "EXPLORE",
-
-        libraryTitle: "Effects Library",
-        libraryDescription: "Discover effects that bring your videos to life.",
-        effectsCount: "EFFECTS",
-
-        searchPlaceholder: "Describe the effect you're looking for...",
-        searchHint: "Describe what you see in a video, and we'll find the closest matching effects.",
-
-        categoriesTitle: "Effect Categories",
-
-        all: "All",
-        visual: "Visual Effects",
-        lighting: "Lighting",
-        transitions: "Transitions",
-        text: "Text & Motion",
-        distortion: "Distortion & Glitch",
-
-        allEffects: "All Effects",
-        searchResults: "Search Results",
-        comingSoon: "Coming Soon",
-        comingDescription: "More Effects Are Coming!",
-        comingSubtitle: "We're preparing something creative. Stay tuned for the first collection.",
-
-        noResultsTitle: "No matching effects found",
-        noResultsDescription: "Try describing the effect differently or use other keywords.",
-        resetSearch: "Show All Effects",
-
-        openEffect: "View Details",
-        usageTitle: "When and how to use it?",
-
-        aboutLabel: "ABOUT EFFECTFINDER",
-        aboutTitle: "Understand Effects.",
-        aboutHighlight: "Create Better Videos.",
-        aboutDescription: "EffectFinder is a visual library designed to help creators discover video effects and understand how to use them in their projects.",
-
-        footerText: "Discover. Explore. Create.",
-        copyright: "© 2026 EffectFinder. All rights reserved.",
-
-        categoryVisual: "Visual Effects",
-        categoryLighting: "Lighting",
-        categoryTransitions: "Transitions",
-        categoryText: "Text & Motion",
-        categoryDistortion: "Distortion & Glitch",
-
-        languageLabel: "Switch to Arabic"
-    }
-
+  en: {
+    home: "Home",
+    library: "Effects Library",
+    about: "About",
+    hero: "Discover the Art of <span>Visual Effects.</span>",
+    intro: "Watch effects and learn how to use them in your videos.",
+    explore: "Explore Library",
+    effects: "EFFECTS",
+    search: "Describe the effect you're looking for...",
+    hint: "Describe what you see in a video, and we'll find the closest matching effects.",
+    categories: "Effect Categories",
+    uses: "Browse by usage",
+    empty: "More effects are coming!",
+    reset: "Show All Effects",
+    aboutText: "A visual library helping creators discover video effects.",
+    back: "← Back to Library",
+    all: "All",
+    visual: "Visual Effects",
+    lighting: "Lighting",
+    transitions: "Transitions",
+    text: "Text & Motion",
+    distortion: "Distortion & Glitch",
+    games: "Games",
+    cinematic: "Cinematic",
+    anime: "Anime",
+    ads: "Advertising",
+    social: "Social Media",
+    general: "General",
+    favorites: "Favorites",
+    results: "Search Results",
+    details: "View Details",
+    usage: "When and how to use it?",
+    similar: "Similar Effects",
+    noSimilar: "No similar effects are available yet.",
+    noResults: "No matching effects found.",
+    noFavorites: "You have not added any favorites yet.",
+    copy: "Copy English Name",
+    copied: "Copied!",
+    share: "Share Link",
+    copiedLink: "Link copied!",
+    added: "Add to favorites",
+    removed: "Remove from favorites",
+    notFound: "Effect not found.",
+    copyError: "Copy failed. Please try again."
+  }
 };
 
 
@@ -136,76 +103,97 @@ const translations = {
 
 const effects = [
 
-    {
-        id: "fade-in",
+  {
+    id: "fade-in",
 
-        category: "transitions",
+    category: "transitions",
 
-        name: {
-            ar: "ظهور تدريجي",
-            en: "Fade In"
-        },
+    addedAt: "2026-12-30",
 
-        video: "https://raw.githubusercontent.com/ym4895181-ship-it/effectfinder/main/video5884364542825211002.mp4",
+    uses: [
+      "general",
+      "cinematic",
+      "anime",
+      "games",
+      "ads",
+      "social"
+    ],
 
-        description: {
-            ar: "يبدأ المشهد بشاشة سوداء، ثم تظهر الصورة تدريجيًا من الظلام حتى تصبح واضحة بالكامل. يُعرف هذا التأثير باسم Fade In.",
-            en: "The scene starts with a black screen, then the image gradually appears from darkness until it becomes fully visible. This effect is known as Fade In."
-        },
+    similar: [
+      "fade-out",
+      "cross-dissolve",
+      "film-burn"
+    ],
 
-        usage: {
-            ar: "يُستخدم غالبًا في بداية الفيديو أو عند بداية مشهد جديد. يساعد على تقديم الصورة بطريقة ناعمة وسينمائية بدلًا من ظهورها بشكل مفاجئ.",
-            en: "Commonly used at the beginning of a video or a new scene. It introduces the image smoothly and cinematically instead of showing it suddenly."
-        },
+    name: {
+      ar: "ظهور تدريجي",
+      en: "Fade In"
+    },
 
-        searchTerms: [
-            "fade in",
-            "fade-in",
-            "fadein",
-            "ظهور تدريجي",
-            "الصورة تظهر تدريجيا",
-            "الصورة تظهر من الظلام",
-            "ظهور الصورة من شاشة سوداء",
-            "شاشة سوداء ثم تظهر الصورة",
-            "بداية سوداء",
-            "تلاشي للداخل",
-            "تلاشي من الأسود",
-            "انتقال من الأسود",
-            "ظهور بطيء",
-            "ظهور ناعم",
-            "ظهور تدريجي للصورة",
-            "المشهد يبدأ بالظلام",
-            "الصورة تنور تدريجيا",
-            "فتح الصورة تدريجيا",
-            "الصورة تظهر واحدة واحدة",
-            "black screen",
-            "gradual appearance",
-            "gradual reveal",
-            "fade from black",
-            "fade from darkness",
-            "slow reveal",
-            "smooth reveal",
-            "cinematic fade",
-            "image gradually appears",
-            "darkness to light",
-            "black to image"
-        ]
-    }
+    video: "https://raw.githubusercontent.com/ym4895181-ship-it/effectfinder/main/video5884364542825211002.mp4",
+
+    description: {
+      ar: "يبدأ المشهد بشاشة سوداء، ثم تظهر الصورة تدريجيًا من الظلام حتى تصبح واضحة بالكامل. يُعرف هذا التأثير باسم Fade In.",
+      en: "The scene starts with a black screen, then the image gradually appears from darkness until it becomes fully visible. This effect is known as Fade In."
+    },
+
+    usage: {
+      ar: "يُستخدم غالبًا في بداية الفيديو أو عند بداية مشهد جديد. يساعد على تقديم الصورة بطريقة ناعمة وسينمائية بدلًا من ظهورها بشكل مفاجئ.",
+      en: "Commonly used at the beginning of a video or a new scene. It introduces the image smoothly and cinematically instead of showing it suddenly."
+    },
+
+    searchTerms: [
+      "fade in",
+      "fade-in",
+      "fadein",
+      "ظهور تدريجي",
+      "الصورة تظهر تدريجيا",
+      "الصورة تظهر من الظلام",
+      "ظهور الصورة من شاشة سوداء",
+      "شاشة سوداء ثم تظهر الصورة",
+      "بداية سوداء",
+      "تلاشي للداخل",
+      "تلاشي من الأسود",
+      "انتقال من الأسود",
+      "ظهور بطيء",
+      "ظهور ناعم",
+      "المشهد يبدأ بالظلام",
+      "black screen",
+      "gradual appearance",
+      "gradual reveal",
+      "fade from black",
+      "fade from darkness",
+      "slow reveal",
+      "smooth reveal",
+      "cinematic fade",
+      "darkness to light",
+      "black to image"
+    ]
+  }
 
 ];
 
 
 /* =========================================
-   CATEGORY DATA
+   CATEGORIES AND USAGES
 ========================================= */
 
 const categories = [
-    "all",
-    "visual",
-    "lighting",
-    "transitions",
-    "text",
-    "distortion"
+  "all",
+  "visual",
+  "lighting",
+  "transitions",
+  "text",
+  "distortion"
+];
+
+const uses = [
+  "games",
+  "cinematic",
+  "anime",
+  "ads",
+  "social",
+  "general"
 ];
 
 
@@ -213,490 +201,326 @@ const categories = [
    SEARCH SYNONYMS
 ========================================= */
 
-const searchSynonyms = {
+const synonyms = {
 
-    "ظهور": ["يظهر", "تظهر", "ظهرت", "يبدأ", "بداية", "انكشاف"],
-    "اختفاء": ["يختفي", "تختفي", "اختفى", "نهاية", "ينتهي"],
-    "تدريجي": ["تدريجيا", "ببطء", "بشكل بطيء", "بالتدريج"],
-    "سواد": ["أسود", "سوداء", "ظلام", "معتم"],
-    "ضوء": ["إضاءة", "نور", "إنارة", "لمعان"],
-    "سطوع": ["مضيء", "منير", "إضاءة"],
-    "اهتزاز": ["يرتجف", "رجفة", "هزة", "يهتز"],
-    "تشويش": ["خلل", "جليتش", "تقطيع", "اضطراب"],
-    "حركة": ["تحريك", "متحرك", "يتحرك"],
-    "انتقال": ["تحول", "تغيير", "مشهد جديد"],
-    "صورة": ["فيديو", "مشهد", "لقطة"],
-    "تلاشي": ["اختفاء", "ظهور", "تدريجي"],
+  "ظهور": ["يظهر", "تظهر", "ظهرت", "يبدأ", "بداية", "انكشاف"],
+  "اختفاء": ["يختفي", "تختفي", "اختفى", "نهاية", "ينتهي"],
+  "تدريجي": ["تدريجيا", "ببطء", "بالتدريج"],
+  "سواد": ["أسود", "سوداء", "ظلام", "معتم"],
+  "ضوء": ["إضاءة", "نور", "إنارة", "لمعان"],
+  "سطوع": ["مضيء", "منير", "إضاءة"],
+  "اهتزاز": ["يرتجف", "رجفة", "هزة", "يهتز"],
+  "تشويش": ["خلل", "جليتش", "تقطيع", "اضطراب"],
+  "حركة": ["تحريك", "متحرك", "يتحرك"],
+  "انتقال": ["تحول", "تغيير", "مشهد جديد"],
+  "صورة": ["فيديو", "مشهد", "لقطة"],
+  "تلاشي": ["اختفاء", "ظهور", "تدريجي"],
 
-    "fade": ["fadein", "fadeout", "transition", "gradual"],
-    "glow": ["light", "lighting", "brightness", "shine"],
-    "light": ["glow", "lighting", "brightness", "flash"],
-    "blur": ["soft", "focus", "defocus"],
-    "glitch": ["distortion", "error", "digital", "noise"],
-    "shake": ["vibration", "movement", "jitter"],
-    "transition": ["fade", "reveal", "change", "scene"],
-    "reveal": ["appear", "show", "fadein"],
-    "appear": ["reveal", "fadein", "show"],
-    "disappear": ["fadeout", "hide", "vanish"],
-    "black": ["dark", "screen", "fade"],
-    "screen": ["display", "frame", "video"],
-    "slow": ["gradual", "smooth", "soft"]
+  "fade": ["fadein", "fadeout", "transition", "gradual"],
+  "glow": ["light", "lighting", "brightness", "shine"],
+  "light": ["glow", "lighting", "brightness", "flash"],
+  "blur": ["soft", "focus", "defocus"],
+  "glitch": ["distortion", "error", "digital", "noise"],
+  "shake": ["vibration", "movement", "jitter"],
+  "transition": ["fade", "reveal", "change", "scene"],
+  "reveal": ["appear", "show", "fadein"],
+  "appear": ["reveal", "fadein", "show"],
+  "disappear": ["fadeout", "hide", "vanish"],
+  "black": ["dark", "screen", "fade"],
+  "screen": ["display", "frame", "video"],
+  "slow": ["gradual", "smooth", "soft"]
+
 };
 
 
 /* =========================================
-   ELEMENTS
+   HELPERS AND STATE
 ========================================= */
 
-const languageToggle = document.getElementById("languageToggle");
+const $ = id => document.getElementById(id);
 
-const searchInput = document.getElementById("effectSearch");
-const clearSearchButton = document.getElementById("clearSearch");
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
 
-const categoryList = document.getElementById("categoryList");
+function readStorage(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
 
-const effectsGrid = document.getElementById("effectsGrid");
+function saveStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {}
+}
 
-const effectsCount = document.getElementById("effectsCount");
+let lang = readStorage("effectfinder-language", "ar");
 
-const resultsTitle = document.getElementById("resultsTitle");
-const resultsNumber = document.getElementById("resultsNumber");
+if (!dict[lang]) lang = "ar";
 
-const emptyState = document.getElementById("emptyState");
-const noResults = document.getElementById("noResults");
+let favorites = new Set(
+  readStorage("effectfinder-favorites", [])
+);
 
-const resetSearchButton = document.getElementById("resetSearch");
+let category = "all";
+let use = "all";
+let query = "";
+let current = null;
+let observer = null;
 
-const effectModal = document.getElementById("effectModal");
-const modalBackdrop = document.getElementById("modalBackdrop");
-const modalClose = document.getElementById("modalClose");
-
-const modalVideo = document.getElementById("modalVideo");
-const modalCategory = document.getElementById("modalCategory");
-const modalTitle = document.getElementById("modalTitle");
-const modalDescription = document.getElementById("modalDescription");
-const modalUsage = document.getElementById("modalUsage");
+const t = key => dict[lang][key] || key;
 
 
 /* =========================================
-   APPLICATION STATE
+   LANGUAGE
 ========================================= */
 
-let currentLanguage = "ar";
-let activeCategory = "all";
-let currentSearch = "";
+function setLanguage(value) {
 
-let currentVisibleEffects = [];
+  lang = value;
 
-let mobileVideoObserver = null;
+  saveStorage("effectfinder-language", lang);
 
+  document.documentElement.lang = lang;
 
-/* =========================================
-   LANGUAGE SYSTEM
-========================================= */
+  document.documentElement.dir =
+    lang === "ar" ? "rtl" : "ltr";
 
-function setLanguage(language) {
+  document.querySelectorAll("[data-t]").forEach(element => {
 
-    currentLanguage = translations[language] ? language : "ar";
+    const value = t(element.dataset.t);
 
-    document.documentElement.lang = currentLanguage;
-
-    document.documentElement.dir =
-        currentLanguage === "ar" ? "rtl" : "ltr";
-
-    document.body.dir =
-        currentLanguage === "ar" ? "rtl" : "ltr";
-
-    document.body.classList.toggle(
-        "arabic",
-        currentLanguage === "ar"
-    );
-
-    document.body.classList.toggle(
-        "english",
-        currentLanguage === "en"
-    );
-
-
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-
-        const key = element.dataset.i18n;
-
-        const translatedText = translations[currentLanguage][key];
-
-        if (translatedText !== undefined) {
-            element.textContent = translatedText;
-        }
-
-    });
-
-
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-
-        const key = element.dataset.i18nPlaceholder;
-
-        const translatedText = translations[currentLanguage][key];
-
-        if (translatedText !== undefined) {
-            element.placeholder = translatedText;
-        }
-
-    });
-
-
-    if (languageToggle) {
-
-        languageToggle.textContent =
-            currentLanguage === "ar" ? "EN" : "AR";
-
-        languageToggle.setAttribute(
-            "aria-label",
-            translations[currentLanguage].languageLabel
-        );
-
+    if (element.dataset.t === "hero") {
+      element.innerHTML = value;
+    } else {
+      element.textContent = value;
     }
 
+  });
 
-    localStorage.setItem(
-        "effectfinder-language",
-        currentLanguage
-    );
+  document.querySelectorAll("[data-ph]").forEach(element => {
+    element.placeholder = t(element.dataset.ph);
+  });
 
+  $("languageToggle").textContent =
+    lang === "ar" ? "EN" : "AR";
 
-    renderCategories();
-    renderEffects();
+  $("languageToggle").setAttribute(
+    "aria-label",
+    lang === "ar" ? "Switch to English" : "التبديل إلى العربية"
+  );
 
-    console.log("Language changed:", currentLanguage);
-
-}
-
-
-const savedLanguage =
-    localStorage.getItem("effectfinder-language") || "ar";
-
-setLanguage(savedLanguage);
-
-
-if (languageToggle) {
-
-    languageToggle.addEventListener("click", () => {
-
-        const nextLanguage =
-            currentLanguage === "ar" ? "en" : "ar";
-
-        setLanguage(nextLanguage);
-
-    });
+  render();
+  route(false);
 
 }
+
+$("languageToggle").onclick = () => {
+  setLanguage(lang === "ar" ? "en" : "ar");
+};
 
 
 /* =========================================
-   TEXT NORMALIZATION
+   SMART SEARCH
 ========================================= */
 
 function normalizeText(text) {
 
-    return String(text || "")
-        .toLowerCase()
-        .replace(/[أإآ]/g, "ا")
-        .replace(/ى/g, "ي")
-        .replace(/ة/g, "ه")
-        .replace(/[\u064B-\u065F\u0670]/g, "")
-        .replace(/[^\p{L}\p{N}\s]/gu, " ")
-        .replace(/\s+/g, " ")
-        .trim();
+  return String(text || "")
+    .toLowerCase()
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
 }
 
+function calculateScore(effect) {
 
-/* =========================================
-   TOKENIZE TEXT
-========================================= */
+  const q = normalizeText(query);
 
-function tokenize(text) {
+  if (!q) return 1;
 
-    return normalizeText(text)
-        .split(" ")
-        .filter(word => word.length > 1);
+  const words = q.split(" ").filter(word => word.length > 1);
 
-}
+  if (!words.length) return 0;
 
+  const expanded = new Set(words);
 
-/* =========================================
-   EXPAND SEARCH WORDS
-========================================= */
+  words.forEach(word => {
 
-function expandSearchWords(words) {
+    Object.entries(synonyms).forEach(([key, values]) => {
 
-    const expanded = new Set(words);
+      const group = [key, ...values].map(normalizeText);
 
-    words.forEach(word => {
-
-        Object.entries(searchSynonyms).forEach(([key, synonyms]) => {
-
-            const normalizedKey = normalizeText(key);
-
-            const normalizedSynonyms =
-                synonyms.map(item => normalizeText(item));
-
-            if (
-                word === normalizedKey ||
-                normalizedSynonyms.includes(word)
-            ) {
-
-                expanded.add(normalizedKey);
-
-                normalizedSynonyms.forEach(synonym => {
-                    expanded.add(synonym);
-                });
-
-            }
-
-        });
+      if (group.includes(word)) {
+        group.forEach(item => expanded.add(item));
+      }
 
     });
 
-    return [...expanded];
+  });
+
+  const text = normalizeText([
+    Object.values(effect.name),
+    Object.values(effect.description),
+    Object.values(effect.usage),
+    effect.searchTerms,
+    effect.category,
+    effect.uses
+  ].flat(Infinity).join(" "));
+
+  const tokens = new Set(text.split(" "));
+
+  const direct = words.filter(word => tokens.has(word)).length;
+
+  const extra = [...expanded].filter(
+    word => tokens.has(word)
+  ).length;
+
+  return (
+    direct / words.length * 70 +
+    extra / expanded.size * 30 +
+    (text.includes(q) ? 15 : 0)
+  );
 
 }
 
 
 /* =========================================
-   GET EFFECT TEXT
+   NEW BADGE
 ========================================= */
 
-function getEffectSearchText(effect) {
+function isNew(effect) {
 
-    const name =
-        effect.name?.[currentLanguage] || "";
+  if (!effect.addedAt) return false;
 
-    const description =
-        effect.description?.[currentLanguage] || "";
+  const date = Date.parse(effect.addedAt + "T00:00:00");
 
-    const usage =
-        effect.usage?.[currentLanguage] || "";
+  const age = Date.now() - date;
 
-    const alternateName =
-        effect.name?.[currentLanguage === "ar" ? "en" : "ar"] || "";
-
-    const alternateDescription =
-        effect.description?.[currentLanguage === "ar" ? "en" : "ar"] || "";
-
-    const searchTerms =
-        Array.isArray(effect.searchTerms)
-            ? effect.searchTerms.join(" ")
-            : "";
-
-    return normalizeText([
-        name,
-        description,
-        usage,
-        alternateName,
-        alternateDescription,
-        searchTerms,
-        effect.category
-    ].join(" "));
+  return age >= 0 && age < 30 * 86400000;
 
 }
 
 
 /* =========================================
-   SEARCH MATCH SCORE
+   EFFECT URL
 ========================================= */
 
-function calculateMatchScore(query, effect) {
+function effectURL(id) {
 
-    const queryWords = tokenize(query);
+  const url = new URL(location.href);
 
-    if (!queryWords.length) {
-        return 0;
-    }
+  url.hash = "";
 
-    const expandedWords = expandSearchWords(queryWords);
+  url.searchParams.set("effect", id);
 
-    const effectText = getEffectSearchText(effect);
+  return url.href;
 
-    const effectWords = new Set(tokenize(effectText));
-
-    let matchedWords = 0;
-    let directMatches = 0;
+}
 
 
-    expandedWords.forEach(word => {
+/* =========================================
+   FILTER BUTTONS
+========================================= */
 
-        if (effectWords.has(word)) {
-            matchedWords++;
-        }
+function filterButtons(id, items, active, onSelect, counts) {
 
-    });
+  const box = $(id);
+
+  box.replaceChildren();
+
+  items.forEach(key => {
+
+    const button = document.createElement("button");
+
+    button.className = key === active ? "active" : "";
+
+    button.setAttribute("aria-pressed", key === active);
+
+    button.innerHTML =
+      escapeHTML(t(key)) +
+      (counts
+        ? `<span class="category-count">${counts(key)}</span>`
+        : "");
+
+    button.onclick = () => onSelect(key);
+
+    box.append(button);
+
+  });
+
+}
 
 
-    queryWords.forEach(word => {
+/* =========================================
+   FAVORITES
+========================================= */
 
-        if (effectWords.has(word)) {
-            directMatches++;
-        }
+function favoriteButton(effect, className = "") {
 
-    });
+  const button = document.createElement("button");
 
+  const update = () => {
 
-    const directScore =
-        (directMatches / queryWords.length) * 70;
+    const saved = favorites.has(effect.id);
 
-    const expandedScore =
-        (matchedWords / expandedWords.length) * 30;
+    button.className =
+      "favorite " + className + (saved ? " active" : "");
 
+    button.textContent = saved ? "♥" : "♡";
 
-    let phraseBonus = 0;
+    button.setAttribute("aria-pressed", saved);
 
-    if (effectText.includes(normalizeText(query))) {
-        phraseBonus = 15;
-    }
-
-
-    const finalScore = Math.min(
-        100,
-        directScore + expandedScore + phraseBonus
+    button.setAttribute(
+      "aria-label",
+      t(saved ? "removed" : "added")
     );
 
-    return Math.round(finalScore);
+    button.title = t(saved ? "removed" : "added");
 
-}
+  };
 
+  update();
 
-/* =========================================
-   CATEGORY SYSTEM
-========================================= */
+  button.onclick = event => {
 
-function getCategoryName(category) {
+    event.preventDefault();
+    event.stopPropagation();
 
-    const categoryNames = {
-        visual: "categoryVisual",
-        lighting: "categoryLighting",
-        transitions: "categoryTransitions",
-        text: "categoryText",
-        distortion: "categoryDistortion"
-    };
-
-    const key = categoryNames[category];
-
-    if (!key) {
-        return category;
+    if (favorites.has(effect.id)) {
+      favorites.delete(effect.id);
+    } else {
+      favorites.add(effect.id);
     }
 
-    return translations[currentLanguage][key];
+    saveStorage(
+      "effectfinder-favorites",
+      [...favorites]
+    );
 
-}
+    render();
 
-
-function renderCategories() {
-
-    if (!categoryList) return;
-
-    categoryList.innerHTML = "";
-
-    categories.forEach(category => {
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-
-        button.className = "category-button";
-
-        if (activeCategory === category) {
-            button.classList.add("active");
-        }
-
-
-        const categoryEffects =
-            category === "all"
-                ? effects
-                : effects.filter(effect => effect.category === category);
-
-
-        const categoryName =
-            translations[currentLanguage][category];
-
-
-        button.innerHTML = `
-            <span>${categoryName}</span>
-            <span class="category-count">${categoryEffects.length}</span>
-        `;
-
-
-        button.addEventListener("click", () => {
-
-            activeCategory = category;
-
-            renderCategories();
-            renderEffects();
-
-        });
-
-
-        categoryList.appendChild(button);
-
-    });
-
-}
-
-
-/* =========================================
-   FILTER EFFECTS
-========================================= */
-
-function getFilteredEffects() {
-
-    let filtered = [...effects];
-
-
-    if (activeCategory !== "all") {
-
-        filtered = filtered.filter(effect => {
-            return effect.category === activeCategory;
-        });
-
+    if (current) {
+      update();
     }
 
+  };
 
-    if (currentSearch.trim()) {
-
-        filtered = filtered
-            .map(effect => ({
-                ...effect,
-                matchScore: calculateMatchScore(currentSearch, effect)
-            }))
-            .filter(effect => effect.matchScore > 0)
-            .sort((a, b) => b.matchScore - a.matchScore);
-
-    }
-
-
-    return filtered;
-
-}
-
-
-/* =========================================
-   ESCAPE HTML
-========================================= */
-
-function escapeHTML(value) {
-
-    return String(value || "").replace(/[&<>"']/g, character => {
-
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
-
-        return entities[character];
-
-    });
+  return button;
 
 }
 
@@ -705,174 +529,122 @@ function escapeHTML(value) {
    CREATE EFFECT CARD
 ========================================= */
 
-function createEffectCard(effect) {
+function createCard(effect) {
 
-    const name =
-        effect.name?.[currentLanguage] || "Effect";
+  const card = document.createElement("article");
 
-    const video =
-        escapeHTML(effect.video);
+  card.className = "effect-card";
 
-    const categoryName =
-        getCategoryName(effect.category);
+  card.innerHTML = `
 
-    const card = document.createElement("article");
+    <a href="${escapeHTML(effectURL(effect.id))}">
 
-    card.className = "effect-card";
+      <div class="effect-preview">
 
-    card.tabIndex = 0;
+        <video
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          src="${escapeHTML(effect.video)}"
+        ></video>
 
-    card.setAttribute("role", "button");
+        <span class="preview-label">
+          ${escapeHTML(t(effect.category))}
+        </span>
 
-    card.setAttribute(
-        "aria-label",
-        `${name} - ${translations[currentLanguage].openEffect}`
-    );
+        ${isNew(effect)
+          ? '<span class="new-badge">NEW</span>'
+          : ""}
 
+      </div>
 
-    card.innerHTML = `
+      <div class="effect-card-info">
 
-        <div class="effect-preview">
+        <span class="effect-card-category">
+          ${escapeHTML(t(effect.category))}
+        </span>
 
-            <video
-                muted
-                loop
-                playsinline
-                preload="metadata"
-            ></video>
+        <h3>${escapeHTML(effect.name[lang])}</h3>
 
-            <span class="preview-label">
-                ${escapeHTML(categoryName)}
-            </span>
+        <span class="effect-card-open">
+          ${escapeHTML(t("details"))} ←
+        </span>
 
-        </div>
+      </div>
 
-        <div class="effect-card-info">
+    </a>
 
-            <span class="effect-card-category">
-                ${escapeHTML(categoryName)}
-            </span>
+  `;
 
-            <h3>${escapeHTML(name)}</h3>
+  card.append(
+    favoriteButton(effect, "card-favorite")
+  );
 
-            <span class="effect-card-open">
-                ${translations[currentLanguage].openEffect}
-                <span>←</span>
-            </span>
+  const video = card.querySelector("video");
 
-        </div>
+  if (matchMedia("(hover:hover)").matches) {
 
-    `;
-
-
-    const videoElement = card.querySelector("video");
-
-    videoElement.src = video;
-
-
-    card.addEventListener("click", () => {
-        openEffectDetails(effect);
+    card.addEventListener("mouseenter", () => {
+      video.play().catch(() => {});
     });
 
+    card.addEventListener("mouseleave", () => {
+      video.pause();
 
-    card.addEventListener("keydown", event => {
-
-        if (event.key === "Enter" || event.key === " ") {
-
-            event.preventDefault();
-
-            openEffectDetails(effect);
-
-        }
-
+      try {
+        video.currentTime = 0;
+      } catch {}
     });
 
+  }
 
-    // Desktop: play only while hovering
-
-    const isTouchDevice =
-        window.matchMedia("(hover: none)").matches;
-
-
-    if (!isTouchDevice) {
-
-        card.addEventListener("mouseenter", () => {
-
-            videoElement.play().catch(() => {});
-
-        });
-
-
-        card.addEventListener("mouseleave", () => {
-
-            videoElement.pause();
-
-            videoElement.currentTime = 0;
-
-        });
-
-    }
-
-
-    return card;
+  return card;
 
 }
 
 
 /* =========================================
-   MOBILE VIDEO VISIBILITY
+   MOBILE VIDEO OBSERVER
 ========================================= */
 
-function setupMobileVideoObserver() {
+function observeVideos() {
 
-    if (mobileVideoObserver) {
+  observer?.disconnect();
 
-        mobileVideoObserver.disconnect();
+  if (!matchMedia("(hover:none)").matches) return;
 
-        mobileVideoObserver = null;
+  if (!("IntersectionObserver" in window)) return;
 
-    }
+  observer = new IntersectionObserver(entries => {
 
+    entries.forEach(entry => {
 
-    const isTouchDevice =
-        window.matchMedia("(hover: none)").matches;
+      const video = entry.target;
 
+      if (entry.isIntersecting) {
 
-    if (!isTouchDevice) return;
+        video.play().catch(() => {});
 
+      } else {
 
-    mobileVideoObserver = new IntersectionObserver(entries => {
+        video.pause();
 
-        entries.forEach(entry => {
+        try {
+          video.currentTime = 0;
+        } catch {}
 
-            const video = entry.target;
+      }
 
-            if (entry.isIntersecting) {
-
-                video.play().catch(() => {});
-
-            } else {
-
-                video.pause();
-
-                video.currentTime = 0;
-
-            }
-
-        });
-
-    }, {
-        threshold: 0.55
     });
 
+  }, {
+    threshold: 0.55
+  });
 
-    document
-        .querySelectorAll(".effect-preview video")
-        .forEach(video => {
-
-            mobileVideoObserver.observe(video);
-
-        });
+  document
+    .querySelectorAll(".effect-preview video")
+    .forEach(video => observer.observe(video));
 
 }
 
@@ -881,96 +653,105 @@ function setupMobileVideoObserver() {
    RENDER EFFECTS
 ========================================= */
 
-function renderEffects() {
+function render() {
 
-    if (!effectsGrid) return;
+  filterButtons(
+    "categoryList",
+    [...categories, "favorites"],
+    category,
 
+    key => {
+      category = key;
+      render();
+    },
 
-    const filteredEffects = getFilteredEffects();
+    key => {
 
-    currentVisibleEffects = filteredEffects;
+      if (key === "all") return effects.length;
 
+      if (key === "favorites") {
+        return effects.filter(
+          effect => favorites.has(effect.id)
+        ).length;
+      }
 
-    effectsGrid.innerHTML = "";
-
-
-    // Update total effects count
-
-    effectsCount.textContent =
-        String(effects.length).padStart(2, "0");
-
-
-    // Update results count
-
-    resultsNumber.textContent =
-        filteredEffects.length;
-
-
-    // Update results heading
-
-    resultsTitle.textContent =
-        currentSearch.trim()
-            ? translations[currentLanguage].searchResults
-            : activeCategory === "all"
-                ? translations[currentLanguage].allEffects
-                : getCategoryName(activeCategory);
-
-
-    // Update clear button
-
-    clearSearchButton.hidden =
-        !currentSearch.trim();
-
-
-    // No effects have been added yet
-
-    if (effects.length === 0) {
-
-        emptyState.hidden = false;
-
-        noResults.hidden = true;
-
-        effectsGrid.hidden = true;
-
-        return;
+      return effects.filter(
+        effect => effect.category === key
+      ).length;
 
     }
+  );
 
+  filterButtons(
+    "usageList",
+    ["all", ...uses],
+    use,
 
-    // Effects exist but search found nothing
-
-    if (filteredEffects.length === 0) {
-
-        emptyState.hidden = true;
-
-        noResults.hidden = false;
-
-        effectsGrid.hidden = true;
-
-        return;
-
+    key => {
+      use = key;
+      render();
     }
+  );
 
+  const filtered = effects
+    .filter(effect => {
 
-    // Display matching effects
+      const categoryMatch =
+        category === "all" ||
+        (category === "favorites"
+          ? favorites.has(effect.id)
+          : effect.category === category);
 
-    emptyState.hidden = true;
+      const useMatch =
+        use === "all" ||
+        effect.uses?.includes(use);
 
-    noResults.hidden = true;
+      return categoryMatch && useMatch;
 
-    effectsGrid.hidden = false;
+    })
+    .map(effect => ({
+      effect,
+      score: calculateScore(effect)
+    }))
+    .filter(item => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map(item => item.effect);
 
+  $("effectsCount").textContent =
+    String(effects.length).padStart(2, "0");
 
-    filteredEffects.forEach(effect => {
+  $("resultsNumber").textContent = filtered.length;
 
-        const card = createEffectCard(effect);
+  $("resultsTitle").textContent =
+    query.trim()
+      ? t("results")
+      : category === "favorites"
+        ? t("favorites")
+        : use !== "all"
+          ? t(use)
+          : t(category);
 
-        effectsGrid.appendChild(card);
+  $("clearSearch").hidden = !query.trim();
 
-    });
+  $("effectsGrid").replaceChildren();
 
+  $("effectsGrid").hidden = !filtered.length;
 
-    setupMobileVideoObserver();
+  $("emptyState").hidden = !!effects.length;
+
+  $("noResults").hidden =
+    !!filtered.length || !effects.length;
+
+  $("noResultsText").textContent =
+    category === "favorites" && !query
+      ? t("noFavorites")
+      : t("noResults");
+
+  filtered.forEach(effect => {
+    $("effectsGrid").append(createCard(effect));
+  });
+
+  observeVideos();
 
 }
 
@@ -979,160 +760,286 @@ function renderEffects() {
    SEARCH EVENTS
 ========================================= */
 
-if (searchInput) {
+$("effectSearch").oninput = event => {
+  query = event.target.value;
+  render();
+};
 
-    searchInput.addEventListener("input", event => {
+$("clearSearch").onclick = () => {
+  $("effectSearch").value = "";
+  query = "";
+  render();
+  $("effectSearch").focus();
+};
 
-        currentSearch = event.target.value;
-
-        renderEffects();
-
-    });
-
-}
-
-
-if (clearSearchButton) {
-
-    clearSearchButton.addEventListener("click", () => {
-
-        searchInput.value = "";
-
-        currentSearch = "";
-
-        renderEffects();
-
-        searchInput.focus();
-
-    });
-
-}
-
-
-if (resetSearchButton) {
-
-    resetSearchButton.addEventListener("click", () => {
-
-        searchInput.value = "";
-
-        currentSearch = "";
-
-        activeCategory = "all";
-
-        renderCategories();
-
-        renderEffects();
-
-        searchInput.focus();
-
-    });
-
-}
+$("resetSearch").onclick = () => {
+  $("effectSearch").value = "";
+  query = "";
+  category = "all";
+  use = "all";
+  render();
+  $("effectSearch").focus();
+};
 
 
 /* =========================================
-   EFFECT DETAILS
+   COPY BUTTONS
 ========================================= */
 
-function openEffectDetails(effect) {
+function notify(button, text) {
 
-    if (!effectModal) return;
+  button.textContent = text;
 
+  setTimeout(() => {
 
-    const name =
-        effect.name?.[currentLanguage] || "Effect";
+    if (button.isConnected) {
+      button.textContent = button.dataset.label;
+    }
 
-    const description =
-        effect.description?.[currentLanguage] || "";
-
-    const usage =
-        effect.usage?.[currentLanguage] || "";
-
-
-    modalTitle.textContent = name;
-
-    modalCategory.textContent =
-        getCategoryName(effect.category);
-
-    modalDescription.textContent = description;
-
-    modalUsage.textContent = usage;
-
-
-    modalVideo.src = effect.video;
-
-    effectModal.hidden = false;
-
-    document.body.style.overflow = "hidden";
-
-
-    modalVideo.play().catch(() => {});
+  }, 1600);
 
 }
 
+async function copyText(text, button, successKey) {
 
-function closeEffectDetails() {
+  try {
 
-    if (!effectModal) return;
+    await navigator.clipboard.writeText(text);
 
-    modalVideo.pause();
+  } catch {
 
-    modalVideo.removeAttribute("src");
+    try {
 
-    modalVideo.load();
+      const input = document.createElement("textarea");
 
-    effectModal.hidden = true;
+      input.value = text;
+      input.style.position = "fixed";
+      input.style.opacity = "0";
 
-    document.body.style.overflow = "";
+      document.body.append(input);
 
-}
+      input.select();
 
+      const success = document.execCommand("copy");
 
-if (modalClose) {
+      input.remove();
 
-    modalClose.addEventListener("click", closeEffectDetails);
+      if (!success) throw new Error();
 
-}
+    } catch {
 
+      notify(button, t("copyError"));
 
-if (modalBackdrop) {
-
-    modalBackdrop.addEventListener("click", closeEffectDetails);
-
-}
-
-
-document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape" && !effectModal.hidden) {
-
-        closeEffectDetails();
+      return;
 
     }
 
-});
+  }
+
+  notify(button, t(successKey));
+
+}
+
+function actionButton(label, callback) {
+
+  const button = document.createElement("button");
+
+  button.textContent = t(label);
+
+  button.dataset.label = t(label);
+
+  button.onclick = () => callback(button);
+
+  return button;
+
+}
 
 
 /* =========================================
-   NAVIGATION ACTIVE STATE
+   INDEPENDENT EFFECT PAGE
 ========================================= */
 
-const navigationLinks =
-    document.querySelectorAll(".nav-link");
+function route(scroll = true) {
+
+  const id = new URL(location.href)
+    .searchParams.get("effect");
+
+  current = id
+    ? effects.find(effect => effect.id === id) || null
+    : null;
+
+  $("homeView").hidden = Boolean(id);
+
+  $("detailView").hidden = !id;
+
+  document.title = current
+    ? current.name[lang] + " | EffectFinder"
+    : "EffectFinder";
+
+  if (!id) {
+
+    document
+      .querySelectorAll("#detailView video")
+      .forEach(video => {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      });
+
+    if (scroll) window.scrollTo(0, 0);
+
+    return;
+
+  }
+
+  const box = $("detailContent");
+
+  box.replaceChildren();
+
+  if (!current) {
+    box.textContent = t("notFound");
+    return;
+  }
+
+  const effect = current;
+
+  const layout = document.createElement("div");
+
+  layout.className = "detail-layout";
+
+  layout.innerHTML = `
+
+    <video
+      class="detail-video"
+      src="${escapeHTML(effect.video)}"
+      controls
+      playsinline
+      preload="metadata"
+    ></video>
+
+    <div class="detail-info">
+
+      <span class="tag">
+        ${escapeHTML(t(effect.category))}
+      </span>
+
+      <h1>${escapeHTML(effect.name[lang])}</h1>
+
+      <p>${escapeHTML(effect.description[lang])}</p>
+
+      <h3>${escapeHTML(t("usage"))}</h3>
+
+      <p>${escapeHTML(effect.usage[lang])}</p>
+
+      <div class="tags">
+
+        ${(effect.uses || []).map(item => `
+          <span class="tag">
+            ${escapeHTML(t(item))}
+          </span>
+        `).join("")}
+
+      </div>
+
+      <div class="detail-actions"></div>
+
+    </div>
+
+  `;
+
+  box.append(layout);
+
+  const actions = layout.querySelector(".detail-actions");
+
+  actions.append(
+    favoriteButton(effect),
+
+    actionButton("copy", button => {
+      copyText(effect.name.en, button, "copied");
+    }),
+
+    actionButton("share", button => {
+      copyText(effectURL(effect.id), button, "copiedLink");
+    })
+  );
+
+  const video = layout.querySelector("video");
+
+  video.play().catch(() => {});
 
 
-navigationLinks.forEach(link => {
+  /* Similar Effects */
 
-    link.addEventListener("click", () => {
+  const section = document.createElement("section");
 
-        navigationLinks.forEach(item => {
-            item.classList.remove("active");
-        });
+  section.className = "similar";
 
-        link.classList.add("active");
+  section.innerHTML = `
+    <h2>${escapeHTML(t("similar"))}</h2>
+  `;
 
+  const similar = effects.filter(item => {
+
+    if (item.id === effect.id) return false;
+
+    return (
+      (effect.similar || []).includes(item.id) ||
+      item.category === effect.category
+    );
+
+  });
+
+  if (similar.length) {
+
+    const grid = document.createElement("div");
+
+    grid.className = "grid";
+
+    similar.forEach(item => {
+      grid.append(createCard(item));
     });
 
+    section.append(grid);
+
+  } else {
+
+    const message = document.createElement("p");
+
+    message.className = "muted";
+
+    message.textContent = t("noSimilar");
+
+    section.append(message);
+
+  }
+
+  box.append(section);
+
+  observeVideos();
+
+  if (scroll) window.scrollTo(0, 0);
+
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+$("backButton").onclick = () => {
+
+  const url = new URL(location.href);
+
+  url.searchParams.delete("effect");
+
+  url.hash = "library";
+
+  location.href = url.href;
+
+};
+
+window.addEventListener("popstate", () => {
+  route();
 });
 
 
@@ -1140,7 +1047,4 @@ navigationLinks.forEach(link => {
    INITIALIZE
 ========================================= */
 
-renderCategories();
-
-renderEffects();
-
+setLanguage(lang);
