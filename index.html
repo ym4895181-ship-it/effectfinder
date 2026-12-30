@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>EffectFinder - اكتشف المؤثرات البصرية</title>
-
     <meta name="description" content="اكتشف المؤثرات البصرية والانتقالات وتعلم كيفية استخدامها.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +20,7 @@
     <header class="header">
         <div class="container header-content">
 
-            <a href="index.html" class="logo">
+            <a href="#home" class="logo">
                 <span class="logo-icon">E</span>
                 <span>Effect<span class="logo-highlight">Finder</span></span>
             </a>
@@ -85,21 +83,103 @@
 
                     <div>
                         <span class="section-label" data-i18n="exploreLabel">استكشف</span>
+
                         <h2 data-i18n="libraryTitle">مكتبة المؤثرات</h2>
+
                         <p data-i18n="libraryDescription">
                             اكتشف المؤثرات التي تمنح فيديوهاتك حياة وإبداعًا.
                         </p>
                     </div>
 
                     <div class="library-count">
-                        <span class="count-number">00</span>
+                        <span class="count-number" id="effectsCount">00</span>
                         <span data-i18n="effectsCount">مؤثرات</span>
                     </div>
 
                 </div>
 
 
-                <div class="empty-state">
+                <!-- SEARCH -->
+
+                <div class="discovery-area">
+
+                    <div class="search-box">
+
+                        <div class="search-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="m16 16 4 4"></path>
+                            </svg>
+                        </div>
+
+                        <input
+                            type="search"
+                            id="effectSearch"
+                            data-i18n-placeholder="searchPlaceholder"
+                            placeholder="اوصف المؤثر الذي تبحث عنه..."
+                            autocomplete="off"
+                            aria-label="Search effects by description"
+                        >
+
+                        <button
+                            type="button"
+                            class="clear-search"
+                            id="clearSearch"
+                            aria-label="Clear search"
+                            hidden
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+                    <p class="search-hint" data-i18n="searchHint">
+                        صف ما تراه في الفيديو، وسنبحث عن أقرب المؤثرات لوصفك.
+                    </p>
+
+                </div>
+
+
+                <!-- CATEGORIES -->
+
+                <div class="categories-area">
+
+                    <div class="categories-heading">
+                        <span data-i18n="categoriesTitle">تصنيفات المؤثرات</span>
+                    </div>
+
+                    <div class="category-list" id="categoryList">
+
+                        <!-- Categories are created automatically by JavaScript -->
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESULTS -->
+
+                <div class="results-heading" id="resultsHeading">
+
+                    <span id="resultsTitle" data-i18n="allEffects">
+                        جميع المؤثرات
+                    </span>
+
+                    <span class="results-number" id="resultsNumber">0</span>
+
+                </div>
+
+
+                <div class="effects-grid" id="effectsGrid">
+
+                    <!-- Effect cards are created automatically by JavaScript -->
+
+                </div>
+
+
+                <!-- EMPTY STATE -->
+
+                <div class="empty-state" id="emptyState">
 
                     <div class="empty-icon">
                         <div class="empty-icon-inner">✦</div>
@@ -123,16 +203,90 @@
 
                 </div>
 
+
+                <!-- NO SEARCH RESULTS -->
+
+                <div class="no-results" id="noResults" hidden>
+
+                    <div class="no-results-icon">⌕</div>
+
+                    <h3 data-i18n="noResultsTitle">
+                        لم نعثر على مؤثر مناسب
+                    </h3>
+
+                    <p data-i18n="noResultsDescription">
+                        جرّب وصف المؤثر بطريقة مختلفة أو استخدم كلمات أخرى.
+                    </p>
+
+                    <button
+                        type="button"
+                        id="resetSearch"
+                        class="reset-search-button"
+                        data-i18n="resetSearch"
+                    >
+                        عرض جميع المؤثرات
+                    </button>
+
+                </div>
+
             </div>
 
         </section>
+
+
+        <!-- EFFECT DETAILS -->
+
+        <div class="effect-modal" id="effectModal" hidden>
+
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+
+            <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="modalClose"
+                    aria-label="Close"
+                >
+                    ×
+                </button>
+
+                <div class="modal-video-wrapper">
+                    <video
+                        id="modalVideo"
+                        controls
+                        playsinline
+                        preload="metadata"
+                    ></video>
+                </div>
+
+                <div class="modal-information">
+
+                    <span class="modal-category" id="modalCategory"></span>
+
+                    <h2 id="modalTitle"></h2>
+
+                    <p class="modal-description" id="modalDescription"></p>
+
+                    <div class="modal-usage">
+                        <h3 data-i18n="usageTitle">متى وكيف تستخدمه؟</h3>
+                        <p id="modalUsage"></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
 
 
         <section class="about-section" id="about">
 
             <div class="container about-content">
 
-                <span class="section-label" data-i18n="aboutLabel">عن EFFECTFINDER</span>
+                <span class="section-label" data-i18n="aboutLabel">
+                    عن EFFECTFINDER
+                </span>
 
                 <h2>
                     <span data-i18n="aboutTitle">افهم المؤثرات.</span>
@@ -155,7 +309,7 @@
 
         <div class="container footer-content">
 
-            <a href="index.html" class="logo footer-logo">
+            <a href="#home" class="logo footer-logo">
                 <span class="logo-icon">E</span>
                 <span>Effect<span class="logo-highlight">Finder</span></span>
             </a>
