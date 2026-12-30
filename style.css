@@ -57,6 +57,10 @@ a:focus-visible {
   display: none !important;
 }
 
+section[id] {
+  scroll-margin-top: 90px;
+}
+
 /* Header */
 
 .header {
@@ -486,25 +490,31 @@ footer {
 
 @media (max-width: 700px) {
 
+  section[id] {
+    scroll-margin-top: 110px;
+  }
+
   .header {
-    padding: 0 15px;
-  }
-
-  nav {
-    gap: 12px;
-    font-size: 12px;
-  }
-
-  nav a:last-child {
-    display: none;
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 15px 0;
   }
 
   .logo {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   #languageToggle {
-    padding: 6px 9px;
+    padding: 6px 10px;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    padding: 10px 2px 12px;
   }
 
   .hero {
@@ -528,6 +538,7 @@ footer {
   }
 
   .search-tools {
+    top: 88px;
     padding: 10px 0;
   }
 
