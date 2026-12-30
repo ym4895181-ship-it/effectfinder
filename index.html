@@ -1,17 +1,18 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>EffectFinder — Discover Amazing Effects</title>
+    <title>EffectFinder - اكتشف المؤثرات البصرية</title>
 
-    <meta name="description" content="Discover, explore and learn about the most popular video effects and transitions.">
+    <meta name="description" content="اكتشف المؤثرات البصرية والانتقالات وتعلم كيفية استخدامها.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -27,15 +28,14 @@
             </a>
 
             <nav class="navigation">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#library" class="nav-link">Effects Library</a>
-                <a href="#about" class="nav-link">About</a>
+                <a href="#home" class="nav-link active" data-i18n="home">الرئيسية</a>
+                <a href="#library" class="nav-link" data-i18n="library">مكتبة المؤثرات</a>
+                <a href="#about" class="nav-link" data-i18n="about">عن الموقع</a>
             </nav>
 
-            <div class="header-label">
-                <span class="status-dot"></span>
-                EFFECT LIBRARY
-            </div>
+            <button class="language-button" id="languageToggle" type="button">
+                EN
+            </button>
 
         </div>
     </header>
@@ -51,23 +51,22 @@
 
                 <div class="hero-badge">
                     <span class="badge-dot"></span>
-                    THE ULTIMATE VIDEO EFFECTS LIBRARY
+                    <span data-i18n="heroBadge">المكتبة الشاملة للمؤثرات البصرية</span>
                 </div>
 
                 <h1>
-                    Discover the Art of
-                    <span>Visual Effects.</span>
+                    <span data-i18n="heroTitle">اكتشف عالم</span>
+                    <span data-i18n="heroHighlight">المؤثرات البصرية.</span>
                 </h1>
 
-                <p class="hero-description">
-                    Explore popular video effects and transitions.
-                    Watch how they look, understand how they work,
-                    and discover new creative possibilities.
+                <p class="hero-description" data-i18n="heroDescription">
+                    استكشف أشهر المؤثرات والانتقالات المستخدمة في الفيديوهات.
+                    شاهد شكلها وتعرّف على طريقة عملها واكتشف أفكارًا إبداعية جديدة.
                 </p>
 
                 <a href="#library" class="hero-button">
-                    Explore Library
-                    <span>→</span>
+                    <span data-i18n="exploreButton">استكشف المكتبة</span>
+                    <span>←</span>
                 </a>
 
                 <div class="hero-decoration decoration-one"></div>
@@ -85,14 +84,16 @@
                 <div class="section-heading">
 
                     <div>
-                        <span class="section-label">EXPLORE</span>
-                        <h2>Effects Library</h2>
-                        <p>Discover effects that bring your videos to life.</p>
+                        <span class="section-label" data-i18n="exploreLabel">استكشف</span>
+                        <h2 data-i18n="libraryTitle">مكتبة المؤثرات</h2>
+                        <p data-i18n="libraryDescription">
+                            اكتشف المؤثرات التي تمنح فيديوهاتك حياة وإبداعًا.
+                        </p>
                     </div>
 
                     <div class="library-count">
                         <span class="count-number">00</span>
-                        <span> EFFECTS</span>
+                        <span data-i18n="effectsCount">مؤثرات</span>
                     </div>
 
                 </div>
@@ -101,20 +102,17 @@
                 <div class="empty-state">
 
                     <div class="empty-icon">
-                        <div class="empty-icon-inner">
-                            ✦
-                        </div>
+                        <div class="empty-icon-inner">✦</div>
                     </div>
 
-                    <h3>Coming Soon</h3>
+                    <h3 data-i18n="comingSoon">قريبًا</h3>
 
-                    <p>
-                        More Effects Are Coming!
+                    <p data-i18n="comingDescription">
+                        المزيد من المؤثرات قادم!
                     </p>
 
-                    <span class="empty-subtitle">
-                        We're preparing something creative.
-                        Stay tuned for the first collection.
+                    <span class="empty-subtitle" data-i18n="comingSubtitle">
+                        نحن نجهّز شيئًا إبداعيًا. ترقّب أول مجموعة من المؤثرات.
                     </span>
 
                     <div class="loading-indicator">
@@ -134,17 +132,16 @@
 
             <div class="container about-content">
 
-                <span class="section-label">ABOUT EFFECTFINDER</span>
+                <span class="section-label" data-i18n="aboutLabel">عن EFFECTFINDER</span>
 
                 <h2>
-                    Understand Effects.
-                    <span>Create Better Videos.</span>
+                    <span data-i18n="aboutTitle">افهم المؤثرات.</span>
+                    <span data-i18n="aboutHighlight">اصنع فيديوهات أفضل.</span>
                 </h2>
 
-                <p>
-                    EffectFinder is a visual library designed to help
-                    creators discover video effects and understand
-                    how they can use them in their projects.
+                <p data-i18n="aboutDescription">
+                    EffectFinder مكتبة بصرية تساعد صُنّاع المحتوى على اكتشاف
+                    مؤثرات الفيديو وفهم كيفية استخدامها في مشاريعهم.
                 </p>
 
             </div>
@@ -163,12 +160,10 @@
                 <span>Effect<span class="logo-highlight">Finder</span></span>
             </a>
 
-            <p>
-                Discover. Explore. Create.
-            </p>
+            <p data-i18n="footerText">اكتشف. استكشف. أبدع.</p>
 
-            <span class="copyright">
-                © 2026 EffectFinder. All rights reserved.
+            <span class="copyright" data-i18n="copyright">
+                © 2026 EffectFinder. جميع الحقوق محفوظة.
             </span>
 
         </div>
