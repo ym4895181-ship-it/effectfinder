@@ -471,6 +471,7 @@ let use = "all";
 let query = "";
 let current = null;
 let observer = null;
+let visibleVideos = new Set();
 
 const t = key => dict[lang][key] || key;
 
@@ -733,7 +734,7 @@ function createCard(effect) {
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="none"
           src="${escapeHTML(effect.video)}"
         ></video>
 
@@ -793,11 +794,50 @@ function createCard(effect) {
 
 /* =========================================
    MOBILE VIDEO OBSERVER
+   Only one video plays at a time
 ========================================= */
+
+function playClosestVideo() {
+
+  const videos = [...visibleVideos].filter(
+    video => video.isConnected
+  );
+
+  if (!videos.length) return;
+
+  const screenCenter = window.innerHeight / 2;
+
+  videos.sort((a, b) => {
+
+    const rectA = a.getBoundingClientRect();
+    const rectB = b.getBoundingClientRect();
+
+    const centerA = rectA.top + rectA.height / 2;
+    const centerB = rectB.top + rectB.height / 2;
+
+    return (
+      Math.abs(centerA - screenCenter) -
+      Math.abs(centerB - screenCenter)
+    );
+
+  });
+
+  videos.forEach((video, index) => {
+
+    if (index === 0) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+
+  });
+
+}
 
 function observeVideos() {
 
   observer?.disconnect();
+  visibleVideos.clear();
 
   if (!matchMedia("(hover:none)").matches) return;
 
@@ -810,23 +850,18 @@ function observeVideos() {
       const video = entry.target;
 
       if (entry.isIntersecting) {
-
-        video.play().catch(() => {});
-
+        visibleVideos.add(video);
       } else {
-
+        visibleVideos.delete(video);
         video.pause();
-
-        try {
-          video.currentTime = 0;
-        } catch {}
-
       }
 
     });
 
+    playClosestVideo();
+
   }, {
-    threshold: 0.55
+    threshold: [0, 0.25, 0.5, 0.75, 1]
   });
 
   document
