@@ -154,7 +154,8 @@ nav a:hover {
 
 .library,
 .detail,
-.about {
+.about,
+.request {
   width: min(1100px, 90%);
   margin: auto;
   padding: 60px 0;
@@ -178,12 +179,22 @@ nav a:hover {
   color: var(--muted);
 }
 
+/* Sticky Search and Filters */
+
+.search-tools {
+  position: sticky;
+  top: 72px;
+  z-index: 4;
+  background: #090b14f2;
+  backdrop-filter: blur(15px);
+  padding: 14px 0;
+}
+
 .search {
   display: flex;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  margin-top: 24px;
   transition: .2s;
 }
 
@@ -210,7 +221,7 @@ nav a:hover {
 
 .library h3 {
   font-size: 15px;
-  margin-top: 28px;
+  margin: 20px 0 10px;
 }
 
 .filters {
@@ -224,6 +235,7 @@ nav a:hover {
   color: var(--muted);
   border-radius: 999px;
   transition: .2s;
+  white-space: nowrap;
 }
 
 .filters button.active,
@@ -239,7 +251,7 @@ nav a:hover {
 }
 
 .results {
-  margin: 40px 0 18px;
+  margin: 30px 0 18px;
 }
 
 /* Effect Cards */
@@ -285,6 +297,7 @@ nav a:hover {
   padding: 4px 9px;
   border-radius: 7px;
   font-size: 11px;
+  border: 1px solid var(--border);
 }
 
 .preview-label {
@@ -294,7 +307,34 @@ nav a:hover {
 .new-badge {
   inset-inline-end: 10px;
   color: #bca7ff;
-  border: 1px solid #9875ff66;
+  border-color: #9875ff66;
+}
+
+/* Category Colors */
+
+.cat-visual {
+  color: #bca7ff;
+  border-color: #9875ff88;
+}
+
+.cat-lighting {
+  color: #ffd75e;
+  border-color: #ffd75e88;
+}
+
+.cat-transitions {
+  color: #6ec3ff;
+  border-color: #6ec3ff88;
+}
+
+.cat-text {
+  color: #7dffb2;
+  border-color: #7dffb288;
+}
+
+.cat-distortion {
+  color: #ff7d9c;
+  border-color: #ff7d9c88;
 }
 
 .effect-card-info {
@@ -419,7 +459,16 @@ nav a:hover {
   margin-bottom: 20px;
 }
 
-/* About and Footer */
+/* Request and About */
+
+.request {
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.request h2 {
+  margin-bottom: 10px;
+}
 
 .about {
   text-align: center;
@@ -463,67 +512,58 @@ footer {
     padding: 35px 18px;
   }
 
+  .hero h1 {
+    font-size: 36px;
+  }
+
   .detail-layout {
     grid-template-columns: 1fr;
   }
 
   .library,
-  .detail {
+  .detail,
+  .request {
     width: 92%;
     padding: 40px 0;
   }
 
-  .filters button {
-    padding: 7px 10px;
+  .search-tools {
+    padding: 10px 0;
   }
 
-  .hero h1 {
-    font-size: 36px;
+  .search-tools .muted {
+    display: none;
+  }
+
+  .library h3 {
+    margin: 14px 0 8px;
+  }
+
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filters button {
+    padding: 7px 12px;
+    flex-shrink: 0;
   }
 
   .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 
   .effect-card {
-    border-radius: 14px;
-  }
-
-  .effect-card-info {
-    padding: 12px;
-  }
-
-  .effect-card-info h3 {
-    font-size: 15px;
-    margin: 5px 0 10px;
-  }
-
-  .effect-card-category,
-  .effect-card-open {
-    font-size: 11px;
-  }
-
-  .preview-label,
-  .new-badge {
-    top: 7px;
-    padding: 3px 7px;
-    font-size: 10px;
-  }
-
-  .preview-label {
-    inset-inline-start: 7px;
-  }
-
-  .new-badge {
-    inset-inline-end: 7px;
-  }
-
-  .card-favorite {
-    bottom: 8px;
-    inset-inline-end: 8px;
-    padding: 4px 8px;
-    font-size: 15px;
+    width: 100%;
+    max-width: 430px;
+    justify-self: center;
   }
 
 }
