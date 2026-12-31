@@ -11,7 +11,7 @@
 <body>
 
 <header class="header">
-  <a href="#home" class="logo" data-t="brand">أثر<span></span></a>
+  <a href="#home" class="logo" data-t="brand">أثر</a>
 
   <nav>
     <a href="#home" data-t="home">الرئيسية</a>
@@ -20,161 +20,124 @@
     <a href="#request" data-t="requestButton">اطلب مؤثر</a>
   </nav>
 
-  <button id="languageToggle" type="button">EN</button>
+  <div class="header-actions">
+    <button id="menuToggle" class="menu-toggle" type="button"
+      aria-label="فتح التصنيفات" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <button id="languageToggle" type="button">EN</button>
+  </div>
 </header>
 
-<main id="homeView">
+<div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+<aside id="categorySidebar" class="sidebar">
+  <div class="sidebar-heading">
+    <h2 data-t="categories">تصنيفات المؤثرات</h2>
+    <button id="closeSidebar" class="close-sidebar" type="button"
+      aria-label="إغلاق القائمة">×</button>
+  </div>
+
+  <p class="sidebar-label" data-t="categories">تصنيفات المؤثرات</p>
+  <div id="categoryList" class="filters sidebar-filters"></div>
+
+  <div class="sidebar-divider"></div>
+
+  <p class="sidebar-label" data-t="uses">تصفح حسب استخدامك</p>
+  <div id="usageList" class="filters sidebar-filters"></div>
+
+  <div class="sidebar-note">
+    <span class="sidebar-note-icon">✦</span>
+    <p data-t="hint">صف ما تراه في الفيديو، وسنبحث عن أقرب المؤثرات لوصفك.</p>
+  </div>
+</aside>
+
+<main id="homeView" class="site-main">
 
   <section class="hero" id="home">
     <small>ATHAR · VISUAL EFFECTS LIBRARY</small>
-
-    <h1 data-t="hero">
-      اكتشف عالم <span>المؤثرات البصرية.</span>
-    </h1>
-
-    <p data-t="intro">
-      شاهد المؤثرات وتعرف على طريقة استخدامها في فيديوهاتك.
-    </p>
-
-    <a href="#library" class="primary" data-t="explore">
-      استكشف المكتبة
-    </a>
+    <h1 data-t="hero">اكتشف عالم <span>المؤثرات البصرية.</span></h1>
+    <p data-t="intro">شاهد المؤثرات وتعرف على طريقة استخدامها في فيديوهاتك.</p>
+    <a href="#library" class="primary" data-t="explore">استكشف المكتبة</a>
   </section>
 
   <section class="library" id="library">
-
     <div class="section-title">
-      <h2 data-t="library">مكتبة المؤثرات</h2>
-
-      <span>
+      <div>
+        <span class="eyebrow">EXPLORE</span>
+        <h2 data-t="library">مكتبة المؤثرات</h2>
+      </div>
+      <span class="effects-total">
         <strong id="effectsCount">00</strong>
         <span data-t="effects">مؤثرات</span>
       </span>
     </div>
 
-    <!-- شريط البحث الثابت -->
     <div class="search-tools">
-
       <div class="search">
-        <input
-          id="effectSearch"
-          type="search"
+        <span class="search-icon">⌕</span>
+        <input id="effectSearch" type="search"
           data-ph="search"
           placeholder="اوصف المؤثر الذي تبحث عنه..."
-          autocomplete="off"
-        >
-
-        <button id="clearSearch" type="button" hidden>
-          ×
-        </button>
+          autocomplete="off">
+        <button id="clearSearch" type="button" hidden
+          aria-label="مسح البحث">×</button>
       </div>
-
-    </div>
-
-    <!-- التصنيفات غير الثابتة -->
-    <div class="filter-tools">
-
-      <p class="muted" data-t="hint">
-        صف ما تراه في الفيديو، وسنبحث عن أقرب المؤثرات لوصفك.
-      </p>
-
-      <h3 data-t="categories">
-        تصنيفات المؤثرات
-      </h3>
-
-      <div id="categoryList" class="filters"></div>
-
-      <h3 data-t="uses">
-        تصفح حسب استخدامك
-      </h3>
-
-      <div id="usageList" class="filters"></div>
-
     </div>
 
     <div class="results">
-      <h2 id="resultsTitle">الكل</h2>
-      <span id="resultsNumber">0</span>
+      <div>
+        <span class="eyebrow" data-t="results">نتائج البحث</span>
+        <h2 id="resultsTitle">الكل</h2>
+      </div>
+      <span class="results-number" id="resultsNumber">0</span>
     </div>
 
     <div id="effectsGrid" class="grid"></div>
 
     <div id="emptyState" class="empty" hidden>
-      <h3 data-t="empty">
-        المزيد من المؤثرات قادم!
-      </h3>
+      <h3 data-t="empty">المزيد من المؤثرات قادم!</h3>
     </div>
 
     <div id="noResults" class="empty" hidden>
-
-      <h3 id="noResultsText">
-        لم نعثر على مؤثر مناسب.
-      </h3>
-
-      <button
-        id="resetSearch"
-        type="button"
-        data-t="reset"
-      >
+      <h3 id="noResultsText">لم نعثر على مؤثر مناسب.</h3>
+      <button id="resetSearch" type="button" data-t="reset">
         عرض جميع المؤثرات
       </button>
-
     </div>
-
   </section>
 
   <section class="request" id="request">
-
-    <h2 data-t="requestTitle">
-      مش لاقي المؤثر اللي بتدور عليه؟
-    </h2>
-
+    <span class="eyebrow">YOUR IDEA MATTERS</span>
+    <h2 data-t="requestTitle">مش لاقي المؤثر اللي بتدور عليه؟</h2>
     <p class="muted" data-t="requestText">
       اوصفه لنا، وهنحاول نضيفه للمكتبة قريب.
     </p>
-
-    <a
-      class="primary"
+    <a class="primary"
       href="https://forms.gle/KdpPu7q751gCo3Ph7"
-      target="_blank"
-      rel="noopener"
-      data-t="requestButton"
-    >
-      اطلب مؤثر
-    </a>
-
+      target="_blank" rel="noopener"
+      data-t="requestButton">اطلب مؤثر</a>
   </section>
 
   <section class="about" id="about">
-
-    <h2>
-      <span data-t="about">عن الموقع</span>
-      <span data-t="aboutBrand">أثر</span>
-    </h2>
-
+    <span class="eyebrow">ABOUT</span>
+    <h2><span data-t="about">عن الموقع</span> <span data-t="aboutBrand">أثر</span></h2>
     <p class="muted" data-t="aboutText">
       مكتبة بصرية تساعد صناع المحتوى على اكتشاف مؤثرات الفيديو.
     </p>
-
   </section>
 
+  <footer>© 2026 Athar</footer>
 </main>
 
-<main id="detailView" class="detail" hidden>
-
+<main id="detailView" class="detail site-main" hidden>
   <button id="backButton" type="button" data-t="back">
     ← العودة للمكتبة
   </button>
-
   <div id="detailContent"></div>
-
+  <footer>© 2026 Athar</footer>
 </main>
 
-<footer>
-  © 2026 Athar
-</footer>
-
 <script src="script.js"></script>
-
 </body>
 </html>
