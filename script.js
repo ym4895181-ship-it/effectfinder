@@ -112,10 +112,7 @@ const effects = [
     addedAt:"2026-12-30",
     uses:["general","cinematic","anime","games","ads","social"],
     similar:["flash"],
-    name:{
-      ar:"Fade In - ظهور تدريجي",
-      en:"Fade In"
-    },
+    name:{ar:"Fade In - ظهور تدريجي",en:"Fade In"},
     video:videoBase+"video5884364542825211002.mp4",
     description:{
       ar:"يبدأ المشهد بشاشة سوداء، ثم تظهر الصورة تدريجيًا من الظلام حتى تصبح واضحة بالكامل. يُعرف هذا التأثير باسم Fade In.",
@@ -145,10 +142,7 @@ const effects = [
     addedAt:"2026-12-30",
     uses:["games","anime","ads","social","general"],
     similar:["fade-in"],
-    name:{
-      ar:"Flash - الوميض",
-      en:"Flash"
-    },
+    name:{ar:"Flash - الوميض",en:"Flash"},
     video:videoBase+"flash.mp4",
     description:{
       ar:"ظهور مفاجئ وسريع للصورة أو المشهد على هيئة وميض. يُعرف هذا التأثير باسم Flash.",
@@ -176,10 +170,7 @@ const effects = [
     addedAt:"2026-12-30",
     uses:["games","anime","ads","social"],
     similar:["rgb","noise"],
-    name:{
-      ar:"Glitch - التشويش الرقمي",
-      en:"Glitch"
-    },
+    name:{ar:"Glitch - التشويش الرقمي",en:"Glitch"},
     video:videoBase+"glitch.mp4",
     description:{
       ar:"تتقطع الصورة وتضطرب للحظة، وتظهر فيها خطوط وانفصال في الألوان كأن خللًا رقميًا أصاب الفيديو.",
@@ -207,10 +198,7 @@ const effects = [
     addedAt:"2026-12-30",
     uses:["games","anime","ads","social"],
     similar:["glitch"],
-    name:{
-      ar:"Shake - الاهتزاز",
-      en:"Shake"
-    },
+    name:{ar:"Shake - الاهتزاز",en:"Shake"},
     video:videoBase+"shake.mp4",
     description:{
       ar:"تهتز الصورة بسرعة في اتجاهات مختلفة، فيبدو المشهد وكأن الكاميرا ترتجف.",
@@ -236,10 +224,7 @@ const effects = [
     addedAt:"2026-12-30",
     uses:["cinematic","ads","social","general"],
     similar:["moment","soul"],
-    name:{
-      ar:"Blur - الضبابية",
-      en:"Blur"
-    },
+    name:{ar:"Blur - الضبابية",en:"Blur"},
     video:videoBase+"blur.mp4",
     description:{
       ar:"تصبح الصورة ضبابية وغير واضحة التفاصيل، فتبدو وكأنها خارج نطاق التركيز.",
@@ -265,10 +250,7 @@ const effects = [
     addedAt:"2026-12-30",
     uses:["cinematic","games","anime","social"],
     similar:["glitch","rgb"],
-    name:{
-      ar:"Noise - حبيبات التشويش",
-      en:"Noise"
-    },
+    name:{ar:"Noise - حبيبات التشويش",en:"Noise"},
     video:videoBase+"noise.mp4",
     description:{
       ar:"تظهر على الصورة حبيبات وخطوط تشويش تشبه تشويش شاشات التلفاز القديمة.",
@@ -293,10 +275,7 @@ const effects = [
     addedAt:"2026-12-30",
     uses:["games","anime","ads","social"],
     similar:["glitch","noise"],
-    name:{
-      ar:"RGB - انفصال الألوان",
-      en:"RGB"
-    },
+    name:{ar:"RGB - انفصال الألوان",en:"RGB"},
     video:videoBase+"rgb.mp4",
     description:{
       ar:"تنفصل ألوان الصورة عن بعضها، فيظهر حول العناصر ظلال حمراء وزرقاء وخضراء.",
@@ -321,10 +300,7 @@ const effects = [
     addedAt:"2026-12-30",
     uses:["anime","games","social","cinematic"],
     similar:["fade-in","blur"],
-    name:{
-      ar:"Soul - خروج الروح",
-      en:"Soul"
-    },
+    name:{ar:"Soul - خروج الروح",en:"Soul"},
     video:videoBase+"soul.mp4",
     description:{
       ar:"تخرج نسخة شفافة من الصورة أو الشخصية وتبتعد عنها ثم تتلاشى، وكأن الروح تغادر الجسد.",
@@ -350,10 +326,7 @@ const effects = [
     addedAt:"2026-12-30",
     uses:["social","ads","general","cinematic"],
     similar:["blur"],
-    name:{
-      ar:"Moment - إطار اللحظة",
-      en:"Moment"
-    },
+    name:{ar:"Moment - إطار اللحظة",en:"Moment"},
     video:videoBase+"moment.mp4",
     description:{
       ar:"تظهر الصورة داخل إطار أبيض يشبه الصور المطبوعة، بينما تكون الخلفية ضبابية.",
@@ -465,6 +438,8 @@ let observer=null;
 
 const t = key => dict[lang][key] || key;
 
+/* Language */
+
 function setLanguage(value){
   lang=value;
 
@@ -496,6 +471,11 @@ function setLanguage(value){
     lang==="ar"?"Switch to English":"التبديل إلى العربية"
   );
 
+  $("menuToggle").setAttribute(
+    "aria-label",
+    lang==="ar"?"فتح التصنيفات":"Open categories"
+  );
+
   render();
   route(false);
 }
@@ -503,6 +483,43 @@ function setLanguage(value){
 $("languageToggle").onclick=()=>{
   setLanguage(lang==="ar"?"en":"ar");
 };
+
+/* Sidebar menu */
+
+function openSidebar(){
+  $("categorySidebar").classList.add("open");
+  $("sidebarBackdrop").classList.add("show");
+  $("menuToggle").classList.add("active");
+  $("menuToggle").setAttribute("aria-expanded","true");
+  document.body.classList.add("sidebar-open");
+}
+
+function closeSidebar(){
+  $("categorySidebar").classList.remove("open");
+  $("sidebarBackdrop").classList.remove("show");
+  $("menuToggle").classList.remove("active");
+  $("menuToggle").setAttribute("aria-expanded","false");
+  document.body.classList.remove("sidebar-open");
+}
+
+$("menuToggle").addEventListener("click",()=>{
+  if($("categorySidebar").classList.contains("open")){
+    closeSidebar();
+  }else{
+    openSidebar();
+  }
+});
+
+$("closeSidebar").addEventListener("click",closeSidebar);
+$("sidebarBackdrop").addEventListener("click",closeSidebar);
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    closeSidebar();
+  }
+});
+
+/* Search */
 
 function normalizeText(text){
   return String(text || "")
@@ -578,6 +595,8 @@ function effectURL(id){
   return url.href;
 }
 
+/* Filters */
+
 function filterButtons(id,items,active,onSelect,counts){
   const box=$(id);
   box.replaceChildren();
@@ -586,11 +605,7 @@ function filterButtons(id,items,active,onSelect,counts){
     const button=document.createElement("button");
 
     button.className=key===active?"active":"";
-
-    button.setAttribute(
-      "aria-pressed",
-      key===active
-    );
+    button.setAttribute("aria-pressed",key===active);
 
     button.innerHTML=
       escapeHTML(t(key))+
@@ -598,11 +613,16 @@ function filterButtons(id,items,active,onSelect,counts){
         ? `<span class="category-count">${counts(key)}</span>`
         : "");
 
-    button.onclick=()=>onSelect(key);
+    button.onclick=()=>{
+      onSelect(key);
+      closeSidebar();
+    };
 
     box.append(button);
   });
 }
+
+/* Favorites */
 
 function favoriteButton(effect,className=""){
   const button=document.createElement("button");
@@ -615,7 +635,6 @@ function favoriteButton(effect,className=""){
       (saved?" active":"");
 
     button.textContent=saved?"♥":"♡";
-
     button.setAttribute("aria-pressed",saved);
 
     button.setAttribute(
@@ -651,6 +670,8 @@ function favoriteButton(effect,className=""){
   return button;
 }
 
+/* Effect cards */
+
 function createCard(effect){
   const card=document.createElement("article");
 
@@ -658,9 +679,7 @@ function createCard(effect){
 
   card.innerHTML=`
     <a href="${escapeHTML(effectURL(effect.id))}">
-
       <div class="effect-preview">
-
         <video
           muted
           loop
@@ -676,11 +695,9 @@ function createCard(effect){
         ${isNew(effect)
           ? '<span class="new-badge">NEW</span>'
           : ""}
-
       </div>
 
       <div class="effect-card-info">
-
         <span class="effect-card-category">
           ${escapeHTML(t(effect.category))}
         </span>
@@ -690,9 +707,7 @@ function createCard(effect){
         <span class="effect-card-open">
           ${escapeHTML(t("details"))} ←
         </span>
-
       </div>
-
     </a>
   `;
 
@@ -743,6 +758,8 @@ function observeVideos(){
     .querySelectorAll(".effect-preview video")
     .forEach(video=>observer.observe(video));
 }
+
+/* Main rendering */
 
 function render(){
   filterButtons(
@@ -826,7 +843,6 @@ function render(){
   $("clearSearch").hidden=!query.trim();
 
   $("effectsGrid").replaceChildren();
-
   $("effectsGrid").hidden=!filtered.length;
 
   $("emptyState").hidden=!!effects.length;
@@ -845,6 +861,8 @@ function render(){
 
   observeVideos();
 }
+
+/* Search controls */
 
 $("effectSearch").oninput=event=>{
   query=event.target.value;
@@ -866,6 +884,8 @@ $("resetSearch").onclick=()=>{
   render();
   $("effectSearch").focus();
 };
+
+/* Copy and share */
 
 function notify(button,text){
   button.textContent=text;
@@ -889,11 +909,9 @@ async function copyText(text,button,successKey){
       input.style.opacity="0";
 
       document.body.append(input);
-
       input.select();
 
       const success=document.execCommand("copy");
-
       input.remove();
 
       if(!success) throw new Error();
@@ -936,6 +954,8 @@ function actionButton(label,callback){
   return button;
 }
 
+/* Effect details and routing */
+
 function route(scroll=true){
   const id=new URL(location.href)
     .searchParams.get("effect");
@@ -946,6 +966,10 @@ function route(scroll=true){
 
   $("homeView").hidden=Boolean(id);
   $("detailView").hidden=!id;
+
+  document.body.classList.toggle("detail-page",Boolean(id));
+
+  closeSidebar();
 
   document.title=current
     ? current.name[lang]+" | Athar"
@@ -990,7 +1014,6 @@ function route(scroll=true){
     ></video>
 
     <div class="detail-info">
-
       <span class="tag cat-${escapeHTML(effect.category)}">
         ${escapeHTML(t(effect.category))}
       </span>
@@ -1004,17 +1027,14 @@ function route(scroll=true){
       <p>${escapeHTML(effect.usage[lang])}</p>
 
       <div class="tags">
-
         ${effect.uses.map(item=>`
           <span class="tag">
             ${escapeHTML(t(item))}
           </span>
         `).join("")}
-
       </div>
 
       <div class="detail-actions"></div>
-
     </div>
   `;
 
@@ -1035,7 +1055,6 @@ function route(scroll=true){
   );
 
   const video=layout.querySelector("video");
-
   video.play().catch(()=>{});
 
   const section=document.createElement("section");
@@ -1079,6 +1098,8 @@ function route(scroll=true){
   if(scroll) window.scrollTo(0,0);
 }
 
+/* Back button */
+
 $("backButton").onclick=()=>{
   const url=new URL(location.href);
 
@@ -1091,5 +1112,7 @@ $("backButton").onclick=()=>{
 window.addEventListener("popstate",()=>{
   route();
 });
+
+/* Start */
 
 setLanguage(lang);
