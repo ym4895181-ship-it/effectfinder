@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f8ff">
   <meta name="description" content="أثر - مكتبة المؤثرات البصرية لصناع المحتوى.">
-<title>Athar | أثر</title>
-<link rel="icon" type="image/png" href="athar-favicon.png">
-<link rel="apple-touch-icon" href="athar-favicon.png">
+  <title>Athar | أثر</title>
+  <link rel="icon" type="image/png" href="athar-favicon.png">
+  <link rel="apple-touch-icon" href="athar-favicon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,12 +18,14 @@
 
   <nav>
     <a href="#home" data-t="home">الرئيسية</a>
+    <a href="#categorySidebar" data-t="categories">التصنيفات</a>
     <a href="#library" data-t="library">مكتبة المؤثرات</a>
     <a href="#about" data-t="about">عن الموقع</a>
     <a href="#request" data-t="requestButton">اطلب مؤثر</a>
   </nav>
 
   <div class="header-actions">
+    <!-- عناصر مخفية للتوافق مع JavaScript الحالي -->
     <button id="menuToggle" class="menu-toggle" type="button"
       aria-label="فتح التصنيفات" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -33,42 +36,69 @@
 
 <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
-<aside id="categorySidebar" class="sidebar">
-  <div class="sidebar-heading">
-    <h2 data-t="categories">تصنيفات المؤثرات</h2>
-    <button id="closeSidebar" class="close-sidebar" type="button"
-      aria-label="إغلاق القائمة">×</button>
-  </div>
-
-  <p class="sidebar-label" data-t="categories">تصنيفات المؤثرات</p>
-  <div id="categoryList" class="filters sidebar-filters"></div>
-
-  <div class="sidebar-divider"></div>
-
-  <p class="sidebar-label" data-t="uses">تصفح حسب استخدامك</p>
-  <div id="usageList" class="filters sidebar-filters"></div>
-
-  <div class="sidebar-note">
-    <span class="sidebar-note-icon">✦</span>
-    <p data-t="hint">صف ما تراه في الفيديو، وسنبحث عن أقرب المؤثرات لوصفك.</p>
-  </div>
-</aside>
-
 <main id="homeView" class="site-main">
 
   <section class="hero" id="home">
-    <small>ATHAR · VISUAL EFFECTS LIBRARY</small>
-    <h1 data-t="hero">اكتشف عالم <span>المؤثرات البصرية.</span></h1>
-    <p data-t="intro">شاهد المؤثرات وتعرف على طريقة استخدامها في فيديوهاتك.</p>
-    <a href="#library" class="primary" data-t="explore">استكشف المكتبة</a>
+    <div class="hero-visual" aria-hidden="true">
+      <span class="light-line line-one"></span>
+      <span class="light-line line-two"></span>
+      <span class="light-line line-three"></span>
+      <span class="visual-orb orb-one"></span>
+      <span class="visual-orb orb-two"></span>
+      <span class="visual-orb orb-three"></span>
+      <span class="visual-square square-one"></span>
+      <span class="visual-square square-two"></span>
+    </div>
+
+    <div class="hero-content">
+      <small>ATHAR · VISUAL EFFECTS LIBRARY</small>
+      <h1 data-t="hero">اكتشف عالم <span>المؤثرات البصرية.</span></h1>
+      <p data-t="intro">شاهد المؤثرات وتعرف على طريقة استخدامها في فيديوهاتك.</p>
+      <a href="#library" class="primary" data-t="explore">استكشف المكتبة</a>
+    </div>
+  </section>
+
+  <!-- التصنيفات أصبحت قسمًا أفقيًا مستقلًا -->
+  <section class="category-section" id="categorySidebar">
+
+    <div class="category-heading">
+      <div>
+        <span class="eyebrow">DISCOVER YOUR STYLE</span>
+        <h2 data-t="categories">تصنيفات المؤثرات</h2>
+        <p data-t="categoryIntro">اختر التصنيف المناسب للوصول إلى المؤثر الذي تبحث عنه.</p>
+      </div>
+      <span class="category-decoration">✦</span>
+    </div>
+
+    <div class="category-group">
+      <h3 data-t="categories">تصنيفات المؤثرات</h3>
+      <div id="categoryList" class="filters category-filters"></div>
+    </div>
+
+    <div class="category-divider"></div>
+
+    <div class="category-group">
+      <h3 data-t="uses">تصفح حسب استخدامك</h3>
+      <div id="usageList" class="filters category-filters usage-filters"></div>
+    </div>
+
+    <div class="category-note">
+      <span>✦</span>
+      <p data-t="hint">صف ما تراه في الفيديو، وسنبحث عن أقرب المؤثرات لوصفك.</p>
+    </div>
+
+    <!-- توافق مع عناصر JavaScript القديمة -->
+    <button id="closeSidebar" class="close-sidebar" type="button" hidden>×</button>
   </section>
 
   <section class="library" id="library">
+
     <div class="section-title">
       <div>
         <span class="eyebrow">EXPLORE</span>
         <h2 data-t="library">مكتبة المؤثرات</h2>
       </div>
+
       <span class="effects-total">
         <strong id="effectsCount">00</strong>
         <span data-t="effects">مؤثرات</span>
@@ -107,6 +137,7 @@
         عرض جميع المؤثرات
       </button>
     </div>
+
   </section>
 
   <section class="request" id="request">
